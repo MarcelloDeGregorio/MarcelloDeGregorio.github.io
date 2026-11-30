@@ -137,7 +137,7 @@ html[data-ver="studenti"] .doc{display:none!important}
 "use strict";
 /* ---------- DATI ---------- */
 const CMD=[
- ["Alzati","🧍"],["Alza il braccio","🙋"],["Tocca il banco","🫳"],["Prendi la penna","🖊️"],["Scrivi il tuo nome","✍️"],
+ ["Tu, alzati","🧍"],["Alza il braccio","🙋"],["Tocca il banco","🫳"],["Prendi la penna","🖊️"],["Scrivi il tuo nome","✍️"],
  ["Vai alla porta","🚪"],["Indica la finestra","👉🪟"],["Dammi un foglio","📄"],["Batti le mani","👏"],["Fai un giro su te stesso","🔄"],
  ["Prendi il quaderno","📓"],["Gira la testa","↔️"],["Guarda in alto","👀⬆️"],["Fai due passi avanti","👣"],["Tocca il naso","👃"],
  ["Chiudi gli occhi","😌"],["Apri lo zaino","🎒"],["Tocca la sedia","🪑"],["Saluta il compagno","👋"],["Tocca la scarpa","👟"]];
@@ -208,7 +208,7 @@ function play(key,txt,onend){try{if(TTS)speechSynthesis.cancel()}catch(e){}if(cu
  if(TTS){speakParts(pron(txt));if(onend){const u=setInterval(()=>{if(!speechSynthesis.speaking){clearInterval(u);onend()}},250)}}else if(onend)onend()}
 const ready=x=>true;
 /* accenti solo per la voce (sullo schermo resta la grafia normale): la sintesi vocale sbaglia l'accento di alcune parole */
-const PRON=[[/^A che ora parte l’autobus\?$/,"A che ora parte|l’autobus?"],[/^Alzati$/,"Àlzati!"],[/\bIndica\b/g,"ìndica"],[/fototessere/g,"fototèssere"]];
+const PRON=[[/^A che ora parte l’autobus\?$/,"A che ora parte, l’autobus?"],[/\bIndica\b/g,"ìndica"],[/fototessere/g,"fototèssere"]];
 const pron=t=>PRON.reduce((s,[r,v])=>s.replace(r,v),t);
 /* «|» divide la frase in parti pronunciate una dopo l'altra: l'intonazione della domanda cade solo sull'ultima parte */
 function speakParts(t){const parts=t.split("|");if(parts.length<2||!TTS){speak(parts[0]);return}
