@@ -20,7 +20,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
 .dots{display:flex;gap:5px;flex-wrap:wrap;margin:10px 0}.dots i{width:12px;height:12px;border-radius:50%;background:var(--line)}.dots i.d{background:var(--acc)}.dots i.c{background:var(--glow);transform:scale(1.25)}
 #stage{position:relative;background:var(--card);border:2px solid var(--line);border-radius:18px;min-height:46vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px 8px;overflow:hidden}
-#row{display:flex;align-items:center;justify-content:center;gap:calc(var(--fs)*.55);transition:gap .9s cubic-bezier(.5,0,.3,1.3);font-size:var(--fs,96px);min-height:1.4em;cursor:pointer}
+#row{display:flex;flex-wrap:wrap;row-gap:.18em;align-items:center;justify-content:center;gap:calc(var(--fs)*.55);transition:gap .9s cubic-bezier(.5,0,.3,1.3);font-size:var(--fs,96px);min-height:1.4em;cursor:pointer}
 #row.joined{gap:0}
 .g{display:inline-flex;gap:calc(var(--fs)*.4);transition:gap .9s cubic-bezier(.5,0,.3,1.3),background .6s,border-color .6s;border:.04em solid transparent;border-radius:.16em;padding:.02em}
 .g.joined{gap:0}
@@ -137,11 +137,12 @@ html[data-ver="studenti"] .doc{display:none!important}
 "use strict";
 /* ---------- DATI ---------- */
 const CMD=[
- ["Tu, alzati","🧍"],["Alza il braccio","🙋"],["Tocca il banco","🫳"],["Prendi la penna","🖊️"],["Scrivi il tuo nome","✍️"],
+ ["Mettiti in piedi","🧍"],["Alza il braccio","🙋"],["Tocca il banco","🫳"],["Prendi la penna","🖊️"],["Scrivi il tuo nome","✍️"],
  ["Vai alla porta","🚪"],["Indica la finestra","👉🪟"],["Dammi un foglio","📄"],["Batti le mani","👏"],["Fai un giro su te stesso","🔄"],
  ["Prendi il quaderno","📓"],["Gira la testa","↔️"],["Guarda in alto","👀⬆️"],["Fai due passi avanti","👣"],["Tocca il naso","👃"],
- ["Chiudi gli occhi","😌"],["Apri lo zaino","🎒"],["Tocca la sedia","🪑"],["Saluta il compagno","👋"],["Tocca la scarpa","👟"]];
-const GRP=[["Alzatevi","🧍🧍🧍"],["Alzate le braccia","🙌"],["Andate alla lavagna","👥🟩"],["Venite vicino a me","👥👈"],["Datevi la mano","🤝"]];
+ ["Chiudi gli occhi","😌"],["Apri lo zaino","🎒"],["Tocca la sedia","🪑"],["Saluta il compagno","👋"],["Tocca la scarpa","👟"],
+ ["Tocca l’orecchio","👂"],["Apri la bocca","👄"],["Tocca la spalla","🤷"],["Tocca la fronte","🤦"],["Alza la gamba","🦵"],["Tocca il ginocchio","🧎"],["Tocca il gomito","💪"],["Tocca i capelli","💇"],["Mostra la lingua","😛"],["Incrocia le dita","🤞"],["Sorridi","🙂"],["Salta","🦘"],["Scrivi il numero tre","✍️3️⃣"],["Disegna un cerchio","⭕"],["Scrivi la data","✍️📅"],["Conta fino a cinque","🖐️"],["Di’ grazie","🙏"],["Tocca il muro","🧱"],["Vai in fondo alla classe","🚶🏫"],["Cammina fino alla cattedra","🚶🧑‍🏫"]];
+const GRP=[["Alzatevi","🧍🧍🧍"],["Alzate le braccia","🙌"],["Andate alla lavagna","👥🟩"],["Venite vicino a me","👥👈"],["Datevi la mano","🤝"],["Mettetevi in fila","🚶🚶🚶"],["Tirate fuori la lingua","😛😛"],["Scambiatevi di posto","🔄🪑"],["Mettetevi in coppia","👫"],["Contate insieme fino a dieci","🔟"],["Ripetete: «Sono a scuola»","🗣️🏫"],["Guardatevi negli occhi","👀👀"]];
 const DLG=[
  ["Cortesia","👋","Buongiorno, come sta?","Bene, grazie, e Lei?"],
  ["Cortesia","🙂","Come si chiama?","Mi chiamo Amina."],
