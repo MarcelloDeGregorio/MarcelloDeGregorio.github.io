@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light dark">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Scrivo le lettere</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="author" content="Marcello De Gregorio">
+<meta name="copyright" content="© 2026 Marcello De Gregorio – Licenza CC BY-NC-ND 4.0">
+<link rel="license" href="https://creativecommons.org/licenses/by-nc-nd/4.0/">
+<style>
+:root{--bg:#eef3f8;--fg:#14233b;--card:#fff;--line:#c9d4e2;--acc:#084a8c;--mut:#51627a;--onacc:#fff;
+--rule:#9db8d8;--rule2:#d6e2ef;--ghost:#dfe6ee;--ink:#0b3f8c;--trace:#17803d;--num:#e0662b;--glow:#f5b400;--foreign:#7a5aa8}
+@media (prefers-color-scheme:dark){:root{--bg:#101722;--fg:#eaf0f8;--card:#1a2433;--line:#32445c;--acc:#5aa9ff;--mut:#9fb0c6;--onacc:#000;
+--rule:#46638a;--rule2:#2a3a50;--ghost:#2c3a4e;--ink:#8cc4ff;--trace:#5fd68a;--num:#ff9a5c;--glow:#ffcc33;--foreign:#c3a6ef}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:20px/1.45 "Andika",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.w{max-width:1000px;margin:0 auto;padding:14px}
+h1{font-size:1.4rem;margin:.2em 0 .4em}
+button{font:inherit;color:var(--fg);cursor:pointer}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+[hidden]{display:none!important}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 10px}
+.tab{display:flex;align-items:center;gap:8px;padding:6px 14px;border:2px solid var(--line);background:var(--card);border-radius:999px;font-size:1rem}
+.tab svg{height:34px;width:auto}
+.tab.on{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc) inset;font-weight:700}
+.dir{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;justify-content:center;font-size:.95rem;color:var(--mut);margin:2px 0 8px}
+.dir .ar{font-size:1.6rem;color:var(--acc);font-weight:700}
+#stagebox{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:6px;position:relative}
+#stage{display:block;width:100%;height:min(52vh,460px);touch-action:manipulation;user-select:none;-webkit-user-select:none}
+#stage.tr{touch-action:none;cursor:crosshair}
+.name{position:absolute;left:14px;top:8px;font-size:1rem;color:var(--mut)}
+.name b{font-size:1.3rem;color:var(--fg)}
+.badge{display:inline-block;font-size:.75rem;background:var(--foreign);color:#fff;border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:middle}
+.ctl{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0}
+.btn{padding:10px 16px;border:0;border-radius:12px;background:var(--acc);color:var(--onacc);font-weight:700;font-size:1.1rem;min-width:56px}
+.btn.alt{background:var(--card);color:var(--fg);border:2px solid var(--acc)}
+.btn.on{background:var(--trace);color:#fff;border-color:var(--trace)}
+.sp{display:flex;border:2px solid var(--acc);border-radius:12px;overflow:hidden}
+.sp button{border:0;background:var(--card);padding:8px 12px;font-size:1.3rem}
+.sp button.on{background:var(--acc)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px;margin-top:6px}
+.lt{border:2px solid var(--line);background:var(--card);border-radius:12px;padding:4px;height:72px;display:flex;align-items:center;justify-content:center}
+.lt svg{height:100%;width:auto;max-width:100%}
+.lt.sel{border-color:var(--glow);box-shadow:0 0 0 3px var(--glow)}
+.lt.fx{border-style:dashed;border-color:var(--foreign)}
+h2{font-size:1rem;color:var(--mut);margin:14px 0 2px}
+.lic{margin:26px 0 8px;font-size:.8rem;color:var(--mut);text-align:center}.lic a{color:var(--mut)}
+.lp{fill:none;stroke-linecap:round;stroke-linejoin:round}
+</style>
+</head>
+<body>
+<div class="w">
+<h1>✍️ Scrivo le lettere</h1>
+<div class="tabs" id="tabs"></div>
+<div class="dir"><span class="ar">→</span><span>da sinistra a destra</span><span dir="rtl" lang="ar">من اليسار إلى اليمين</span><span lang="bn">বাম থেকে ডানে</span><span class="ar">→</span></div>
+<div id="stagebox">
+  <div class="name" id="name"></div>
+  <svg id="stage" xmlns="http://www.w3.org/2000/svg" aria-label="Lettera"></svg>
+</div>
+<div class="ctl">
+  <button class="btn alt" id="prev" aria-label="Lettera precedente">◀</button>
+  <button class="btn" id="play" aria-label="Guarda come si scrive">▶ Guarda</button>
+  <div class="sp" id="speed" role="group" aria-label="Velocità">
+    <button data-v="28" aria-label="Molto lento">🐢</button><button data-v="55" aria-label="Normale" class="on">🚶</button><button data-v="110" aria-label="Veloce">🐇</button>
+  </div>
+  <button class="btn alt" id="say" aria-label="Ascolta il nome">🔊</button>
+  <button class="btn alt" id="trace" aria-label="Ricalca con il dito">☝️ Ricalca</button>
+  <button class="btn alt" id="clear" aria-label="Cancella" hidden>🧽</button>
+  <button class="btn alt" id="next" aria-label="Lettera successiva">▶</button>
+</div>
+<h2>Alfabeto italiano</h2>
+<div class="grid" id="g1"></div>
+<h2>Lettere straniere <span class="badge">J K W X Y</span></h2>
+<div class="grid" id="g2"></div>
+<footer class="lic">© 2026 Marcello De Gregorio · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.it" target="_blank" rel="noopener license">Licenza CC BY-NC-ND 4.0</a></footer>
+</div>
+
+<script>
+/* Coordinate: maiuscole tra y=20 (alto) e y=100 (riga di base).
+   Corsivo minuscolo: ascendenti y=20, altezza x y=60, base y=100, discendenti y=140. */
+const PRINT={
+A:["M45,20 L10,100","M45,20 L80,100","M23,70 L67,70"],
+B:["M15,20 L15,100","M15,20 L44,20 C67,20 67,58 44,58 L15,58","M15,58 L48,58 C74,58 74,100 48,100 L15,100"],
+C:["M72,34 C64,20 52,18 44,18 C22,18 10,40 10,60 C10,82 24,102 46,102 C56,102 66,96 73,86"],
+D:["M15,20 L15,100","M15,20 L36,20 C82,20 82,100 36,100 L15,100"],
+E:["M15,20 L15,100","M15,20 L68,20","M15,60 L58,60","M15,100 L68,100"],
+F:["M15,20 L15,100","M15,20 L68,20","M15,60 L58,60"],
+G:["M72,34 C64,20 52,18 44,18 C22,18 10,40 10,60 C10,82 24,102 46,102 C60,102 74,94 74,82 L74,62","M50,62 L74,62"],
+H:["M15,20 L15,100","M70,20 L70,100","M15,60 L70,60"],
+I:["M15,20 L15,100"],
+J:["M58,20 L58,78 C58,106 18,106 12,82"],
+K:["M15,20 L15,100","M68,20 L15,66","M33,51 L70,100"],
+L:["M15,20 L15,100 L64,100"],
+M:["M12,20 L12,100","M12,20 L45,74 L78,20 L78,100"],
+N:["M15,20 L15,100","M15,20 L70,100 L70,20"],
+O:["M45,20 C22,20 10,40 10,60 C10,82 24,100 45,100 C66,100 80,82 80,60 C80,38 66,20 45,20"],
+P:["M15,20 L15,100","M15,20 L44,20 C69,20 69,62 44,62 L15,62"],
+Q:["M45,20 C22,20 10,40 10,60 C10,82 24,100 45,100 C66,100 80,82 80,60 C80,38 66,20 45,20","M54,80 L80,106"],
+R:["M15,20 L15,100","M15,20 L44,20 C69,20 69,62 44,62 L15,62","M40,62 L70,100"],
+S:["M70,32 C62,18 46,18 40,18 C22,18 14,30 18,42 C22,54 40,56 48,59 C64,64 74,72 72,84 C70,98 54,102 42,102 C30,102 20,98 14,88"],
+T:["M10,20 L76,20","M43,20 L43,100"],
+U:["M15,20 L15,70 C15,106 70,106 70,70 L70,20"],
+V:["M10,20 L42,100 L74,20"],
+W:["M8,20 L27,100 L48,38 L69,100 L88,20"],
+X:["M12,20 L72,100","M72,20 L12,100"],
+Y:["M10,20 L42,60","M74,20 L42,60","M42,60 L42,100"],
+Z:["M12,20 L72,20 L12,100 L72,100"]
+};
+const LOOP="M0,100 C10,96 22,70 28,44 C32,26 26,14 20,22 C15,29 14,60 14,";
+const CURL={
+a:["M37,66 C31,57 11,61 7,80 C4,95 16,104 28,96 C34,92 38,80 40,62 L38,90 C37,98 42,102 48,99 C53,96 57,92 61,88"],
+b:[LOOP+"90 C14,100 22,103 30,98 C38,93 42,78 40,64 C38,60 34,62 36,66 C40,70 50,68 58,64"],
+c:["M33,71 C38,70 40,62 31,60 C19,58 8,72 9,84 C10,98 26,104 38,97 C43,94 48,91 52,88"],
+d:["M37,66 C31,57 11,61 7,80 C4,95 16,104 28,96 C34,92 38,80 42,20 L38,90 C37,98 42,102 48,99 C53,96 57,92 61,88"],
+e:["M0,100 C14,96 30,86 36,74 C40,64 30,56 22,62 C12,70 10,90 20,98 C28,104 42,98 52,88"],
+f:[LOOP+"100 L14,132 C14,146 2,144 4,130 C6,116 18,104 30,100 C38,98 46,94 54,88"],
+g:["M37,66 C31,57 11,61 7,80 C4,95 16,104 28,96 C34,92 38,80 40,62 L40,128 C40,146 20,146 21,131 C22,118 40,106 60,94"],
+h:[LOOP+"100 C16,80 24,62 34,62 C44,62 44,74 44,90 C44,100 50,102 56,98 C60,95 63,92 66,88"],
+i:["M0,100 C8,96 16,80 20,62 L20,92 C20,100 26,102 32,98 C36,95 39,92 42,88","M20,45 L21,47"],
+j:["M0,100 C8,96 16,80 20,62 L20,128 C20,146 2,146 3,131 C4,118 20,106 40,94","M20,45 L21,47"],
+k:[LOOP+"100 C16,80 28,62 38,64 C47,66 42,81 26,81 C38,82 40,96 46,100 C52,102 58,96 62,90"],
+l:[LOOP+"90 C14,100 20,102 26,99 C30,96 34,92 38,88"],
+m:["M0,100 C2,86 6,64 12,62 C16,60 16,70 16,100 C18,80 24,62 32,62 C40,62 40,76 40,100 C42,80 48,62 56,62 C64,62 64,76 64,90 C64,100 70,102 76,98 C80,95 83,92 86,88"],
+n:["M0,100 C2,86 6,64 12,62 C16,60 16,70 16,100 C18,80 24,62 32,62 C40,62 40,76 40,90 C40,100 46,102 52,98 C56,95 59,92 62,88"],
+o:["M26,60 C14,60 6,74 7,86 C8,98 22,103 31,95 C40,86 40,62 26,60 C30,67 44,68 56,64"],
+p:["M0,100 C8,96 14,80 16,60 L16,140 L16,90 C18,72 28,62 36,62 C46,62 46,92 32,98 C26,101 20,99 19,95 C28,98 42,96 54,88"],
+q:["M37,66 C31,57 11,61 7,80 C4,95 16,104 28,96 C34,92 38,80 40,62 L40,136 C42,122 48,108 62,94"],
+r:["M0,100 C8,94 12,78 16,60 C20,64 26,66 32,62 C30,74 30,94 36,99 C42,102 50,96 56,90"],
+s:["M0,100 C10,96 20,80 24,60 C32,72 40,82 36,94 C32,102 18,102 12,96 C20,100 36,100 50,90"],
+t:["M0,100 C10,96 18,70 22,36 L22,90 C22,100 28,102 34,98 C38,95 41,92 44,88","M10,62 L36,62"],
+u:["M0,100 C6,96 10,80 12,62 L12,90 C12,100 20,102 26,98 C32,94 36,80 38,62 L38,90 C38,100 44,102 50,98 C54,95 57,92 60,88"],
+v:["M0,100 C6,96 10,80 14,62 C16,72 18,90 26,98 C32,102 40,90 42,70 C42,62 38,60 38,66 C40,70 50,68 58,64"],
+w:["M0,100 C6,96 10,80 14,62 C14,80 14,98 24,98 C32,98 36,80 36,64 C36,80 38,98 48,98 C56,98 60,80 60,68 C60,62 56,60 56,66 C58,70 68,68 76,64"],
+x:["M0,100 C10,96 16,70 22,62 C28,60 32,80 34,90 C36,100 44,102 52,92","M42,62 L16,100"],
+y:["M0,100 C6,96 10,80 12,62 L12,90 C12,100 20,102 26,98 C32,94 36,80 38,62 L38,128 C38,146 18,146 19,131 C20,118 38,106 58,94"],
+z:["M0,100 C8,96 10,66 16,62 L42,62 L14,100 L42,100 C48,100 52,96 56,92"]
+};
+const CURU={
+A:["M4,100 C20,80 36,40 46,20 C46,50 48,80 52,100 C55,104 61,100 64,96","M22,64 C32,60 44,62 56,60"],
+B:["M22,26 C16,40 16,80 16,100","M10,30 C20,18 50,14 54,32 C56,46 40,56 28,58 C50,56 62,70 60,84 C58,100 36,104 16,100 C10,98 8,92 14,90"],
+C:["M58,26 C56,20 48,16 40,20 C20,28 8,52 12,76 C16,98 38,104 56,96 C62,92 66,88 68,86"],
+D:["M24,24 C22,50 20,80 14,100 C10,104 4,100 8,96 C20,90 30,104 44,100 C64,94 72,60 64,38 C56,18 30,14 14,24"],
+E:["M58,30 C56,18 36,14 26,24 C16,34 22,54 40,58 C20,58 10,72 14,88 C20,104 50,104 64,90"],
+F:["M8,24 C24,18 50,24 68,18","M42,22 C40,50 36,80 28,98 C24,104 12,102 12,94","M24,60 L52,60"],
+G:["M58,26 C56,20 48,16 40,20 C20,28 8,52 12,76 C16,98 40,104 54,92 C58,88 60,80 60,64 L60,120 C60,140 40,140 42,124 C44,112 56,104 68,96"],
+H:["M18,24 C20,50 18,80 12,100","M56,20 C54,50 54,80 56,100 C58,104 64,100 68,96","M8,64 C20,56 40,66 62,58"],
+I:["M20,24 C30,18 46,18 58,22","M46,22 C40,50 36,80 28,98 C22,106 8,100 12,92 C18,86 34,94 50,96"],
+J:["M20,24 C30,18 46,18 58,22","M46,22 C44,60 44,100 40,124 C36,144 14,140 18,124 C22,108 40,100 60,96"],
+K:["M18,24 C20,50 18,80 12,100","M62,22 C50,38 34,54 22,62 C40,60 44,80 50,96 C54,102 62,98 66,94"],
+L:["M44,26 C46,14 30,14 30,30 C30,54 24,84 12,98 C8,104 4,96 12,94 C26,92 44,104 64,96"],
+M:["M8,100 C12,70 16,40 20,22 C26,50 32,70 38,84 C44,60 50,40 58,22 C58,50 60,80 66,100 C69,104 74,100 77,96"],
+N:["M8,100 C12,70 16,40 20,22 C30,50 40,80 50,100 C52,70 54,40 60,20"],
+O:["M44,22 C20,22 10,50 12,72 C14,96 36,104 52,90 C66,76 66,32 44,22 C36,18 30,30 46,30 C54,30 62,26 66,22"],
+P:["M22,26 C18,50 16,80 14,100","M10,32 C24,16 60,16 62,36 C64,54 40,62 22,60"],
+Q:["M44,22 C20,22 10,50 12,72 C14,96 36,104 52,90 C66,76 66,32 44,22","M30,88 C40,98 54,104 72,100"],
+R:["M22,26 C18,50 16,80 14,100","M10,32 C24,16 60,16 62,36 C64,54 40,62 24,60 C40,62 46,80 52,94 C56,102 64,98 68,94"],
+S:["M60,26 C50,16 30,18 30,34 C30,52 58,58 56,80 C54,100 30,104 16,96 C10,92 12,86 18,90"],
+T:["M8,26 C24,18 50,26 70,18","M42,22 C40,50 36,80 28,98 C22,106 10,100 14,92"],
+U:["M8,30 C14,20 22,22 20,40 C18,60 16,80 24,94 C32,104 48,98 54,80 L58,22 C56,50 56,80 58,96 C60,102 66,100 70,96"],
+V:["M8,30 C14,20 24,20 26,40 C28,60 30,80 34,100 C44,70 54,40 66,22 C70,18 74,24 70,28"],
+W:["M6,30 C12,20 20,22 20,40 L22,100 L38,50 L50,100 C56,70 62,40 74,22"],
+X:["M10,28 C20,18 30,40 40,62 C48,80 54,100 66,98","M64,22 L14,100"],
+Y:["M8,30 C14,20 22,22 20,40 C18,60 18,80 26,94 C34,104 48,96 52,80 L56,22 L56,120 C56,140 36,140 38,124 C40,110 54,102 70,96"],
+Z:["M12,28 C24,20 44,24 60,22 L14,100 C28,94 46,100 62,96"]
+};
+const IT="ABCDEFGHILMNOPQRSTUVZ".split(""), FX="JKWXY".split("");
+const NOMI={A:"a",B:"bi",C:"ci",D:"di",E:"e",F:"effe",G:"gi",H:"acca",I:"i",J:"i lunga",K:"cappa",L:"elle",M:"emme",N:"enne",O:"o",P:"pi",Q:"cu",R:"erre",S:"esse",T:"ti",U:"u",V:"vu",W:"doppia vu",X:"ics",Y:"ipsilon",Z:"zeta"};
+const MODES=[
+ {id:"print",lab:"STAMPATELLO",data:PRINT,cs:false,ys:[0,120]},
+ {id:"curL",lab:"corsivo minuscolo",data:CURL,cs:true,low:true,ys:[4,152]},
+ {id:"curU",lab:"Corsivo maiuscolo",data:CURU,cs:true,ys:[4,152]}
+];
+const SK=Math.tan(12*Math.PI/180);
+const NS="http://www.w3.org/2000/svg";
+const $=id=>document.getElementById(id);
+const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+const tx=(m,p)=>m.cs?{x:p.x-SK*(p.y-100),y:p.y}:{x:p.x,y:p.y};
+const SKEW="translate(0,100) skewX(-12) translate(0,-100)";
+
+let mode=MODES[0], idx=0, speed=55, run=0, tracing=false;
+const ORDER=[...IT,...FX];
+const key=()=>mode.low?ORDER[idx].toLowerCase():ORDER[idx];
+
+/* misura il riquadro di ogni lettera */
+const meas=el("svg",{width:0,height:0,style:"position:absolute;visibility:hidden"});document.body.appendChild(meas);
+function bbox(m,strokes){
+  meas.innerHTML="";let x0=1e9,x1=-1e9;
+  strokes.forEach(d=>{const p=el("path",{d},meas),L=p.getTotalLength();
+    for(let s=0;s<=L;s+=2){const q=tx(m,p.getPointAtLength(s));x0=Math.min(x0,q.x);x1=Math.max(x1,q.x)}});
+  return {x0,x1};
+}
+function rules(m,g,x0,x1){
+  const ln=(y,c,w,da)=>el("line",{x1:x0,x2:x1,y1:y,y2:y,stroke:c,"stroke-width":w,"stroke-dasharray":da||""},g);
+  if(m.cs){ln(20,"var(--rule2)",1);ln(60,"var(--rule)",1.2,"4 4");ln(100,"var(--rule)",1.8);ln(140,"var(--rule2)",1)}
+  else{ln(20,"var(--rule)",1.2);ln(60,"var(--rule2)",1,"4 4");ln(100,"var(--rule)",1.8)}
+}
+
+/* miniature */
+function thumb(m,k){
+  const s=m.data[k],b=bbox(m,s),pad=8;
+  const svg=el("svg",{viewBox:`${b.x0-pad} ${m.ys[0]} ${b.x1-b.x0+2*pad} ${m.ys[1]-m.ys[0]}`,"aria-hidden":"true"});
+  const g=el("g",{transform:m.cs?SKEW:""},svg);
+  s.forEach(d=>el("path",{d,class:"lp",stroke:"currentColor","stroke-width":7},g));
+  return svg;
+}
+function buildTabs(){
+  const t=$("tabs");t.innerHTML="";
+  MODES.forEach(m=>{const b=document.createElement("button");b.className="tab"+(m===mode?" on":"");
+    const k=m.low?"a":"A";b.appendChild(thumb(m,k));
+    const s=document.createElement("span");s.textContent=m.lab;b.appendChild(s);
+    b.onclick=()=>{mode=m;buildTabs();buildGrid();show(true)};t.appendChild(b)});
+}
+function buildGrid(){
+  [["g1",IT],["g2",FX]].forEach(([id,arr])=>{const g=$(id);g.innerHTML="";
+    arr.forEach(L=>{const i=ORDER.indexOf(L),k=mode.low?L.toLowerCase():L,b=document.createElement("button");
+      b.className="lt"+(FX.includes(L)?" fx":"")+(i===idx?" sel":"");b.setAttribute("aria-label",NOMI[L]);
+      b.appendChild(thumb(mode,k));b.onclick=()=>{idx=i;show(true);window.scrollTo({top:0,behavior:"smooth"})};g.appendChild(b)})});
+}
+
+/* scena grande */
+let ink=[],ghost=[],marks=[],pen,traceG,curTrace;
+function draw(){
+  const m=mode,k=key(),S=m.data[k],st=$("stage");
+  const b=bbox(m,S),w=Math.max(b.x1-b.x0+60,110),cx=(b.x0+b.x1)/2,x0=cx-w/2;
+  st.setAttribute("viewBox",`${x0} ${m.ys[0]} ${w} ${m.ys[1]-m.ys[0]}`);st.innerHTML="";
+  rules(m,el("g",{},st),x0,x0+w);
+  const gg=el("g",{transform:m.cs?SKEW:""},st);
+  ghost=S.map(d=>el("path",{d,class:"lp",stroke:"var(--ghost)","stroke-width":11},gg));
+  ink=S.map(d=>{const p=el("path",{d,class:"lp",stroke:"var(--ink)","stroke-width":6.5},gg),L=p.getTotalLength();
+    p.style.strokeDasharray=L+" "+(L+10);p.style.strokeDashoffset=L;p._L=L;return p});
+  /* frecce e numeri */
+  const mk=el("g",{},st);
+  const placed=[];
+  marks=ghost.map((p,i)=>{const L=p.getTotalLength(),g=el("g",{},mk);
+    if(L>20){const a=Math.min(L*.45,34),p1=tx(m,p.getPointAtLength(a)),p2=tx(m,p.getPointAtLength(a+3));
+      const ang=Math.atan2(p2.y-p1.y,p2.x-p1.x)*180/Math.PI;
+      el("path",{d:"M-5,-5 L3,0 L-5,5",fill:"none",stroke:"var(--num)","stroke-width":2.2,"stroke-linecap":"round","stroke-linejoin":"round",transform:`translate(${p1.x},${p1.y}) rotate(${ang})`},g)}
+    const s=tx(m,p.getPointAtLength(0)),off=S.length>1||L<=20?1:0;
+    while(placed.some(q=>Math.hypot(q.x-s.x,q.y-s.y)<12))s.x+=14;placed.push({x:s.x,y:s.y});
+    el("circle",{cx:s.x,cy:s.y,r:off?6.5:4,fill:"var(--num)"},g);
+    if(off){const t=el("text",{x:s.x,y:s.y+3.6,"text-anchor":"middle","font-size":10,"font-weight":700,fill:"#fff","font-family":"system-ui,sans-serif"},g);t.textContent=i+1}
+    return g});
+  traceG=el("g",{},st);
+  /* matita: punta in (0,0) */
+  pen=el("g",{style:"display:none;pointer-events:none"},st);
+  const pg=el("g",{transform:"rotate(-50) scale(.55)"},pen);
+  el("path",{d:"M0,0 L14,-5.5 L14,5.5 Z",fill:"#f3d2a2",stroke:"#8a6a3a","stroke-width":.8},pg);
+  el("path",{d:"M0,0 L5,-2 L5,2 Z",fill:"#222"},pg);
+  el("rect",{x:14,y:-5.5,width:46,height:11,fill:"#f5b400",stroke:"#a67a00","stroke-width":.8},pg);
+  el("rect",{x:60,y:-5.5,width:5,height:11,fill:"#aaa"},pg);
+  el("rect",{x:65,y:-5.5,width:9,height:11,rx:3,fill:"#e88a9a"},pg);
+  const N=ORDER[idx];
+  $("name").innerHTML=`<b>${k}</b> · ${NOMI[N]}`+(FX.includes(N)?'<span class="badge">straniera</span>':"");
+}
+const frame=()=>new Promise(r=>requestAnimationFrame(r));
+const wait=async(ms,id)=>{const t=performance.now();while(performance.now()-t<ms){await frame();if(id!==run)throw 0}};
+function putPen(p,up){pen.style.display="";pen.setAttribute("transform",`translate(${p.x},${p.y-(up?4:0)})`);pen.style.opacity=up?.55:1}
+async function animate(){
+  const id=++run,m=mode;
+  ink.forEach(p=>p.style.strokeDashoffset=p._L);marks.forEach(g=>g.style.opacity=.35);
+  let cur=null;
+  try{
+    await wait(300,id);
+    for(let i=0;i<ink.length;i++){
+      const p=ink[i],L=p._L,st=tx(m,p.getPointAtLength(0));
+      marks[i].style.opacity=1;
+      if(cur){const t0=performance.now(),d=380;let u=0;
+        while(u<1){u=Math.min(1,(performance.now()-t0)/d);putPen({x:cur.x+(st.x-cur.x)*u,y:cur.y+(st.y-cur.y)*u},true);await frame();if(id!==run)throw 0}}
+      putPen(st,false);await wait(250,id);
+      const t0=performance.now();let s=0;
+      while(s<L){s=Math.min(L,(performance.now()-t0)/1000*speed);p.style.strokeDashoffset=L-s;putPen(tx(m,p.getPointAtLength(s)),false);await frame();if(id!==run)throw 0}
+      cur=tx(m,p.getPointAtLength(L));await wait(350,id);
+    }
+    putPen(cur,true);await wait(600,id);pen.style.display="none";
+  }catch(e){}
+}
+function show(auto){
+  run++;draw();clearTrace();
+  document.querySelectorAll(".lt").forEach(b=>b.classList.remove("sel"));
+  const all=[...document.querySelectorAll("#g1 .lt,#g2 .lt")];if(all[idx])all[idx].classList.add("sel");
+  if(auto&&!tracing)animate();
+  if(tracing){ink.forEach(p=>p.style.strokeDashoffset=p._L)}
+}
+function say(){
+  if(!("speechSynthesis" in window))return;speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(NOMI[ORDER[idx]]);u.lang="it-IT";u.rate=.8;
+  const v=speechSynthesis.getVoices().find(v=>/^it/i.test(v.lang));if(v)u.voice=v;speechSynthesis.speak(u);
+}
+/* ricalco */
+function clearTrace(){if(traceG)traceG.innerHTML=""}
+function svgPt(e){const st=$("stage"),pt=st.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;return pt.matrixTransform(st.getScreenCTM().inverse())}
+const stg=$("stage");
+stg.addEventListener("pointerdown",e=>{if(!tracing)return;e.preventDefault();stg.setPointerCapture(e.pointerId);
+  const p=svgPt(e);curTrace={el:el("path",{class:"lp",stroke:"var(--trace)","stroke-width":6,d:`M${p.x.toFixed(1)},${p.y.toFixed(1)}`},traceG)}});
+stg.addEventListener("pointermove",e=>{if(!curTrace)return;const p=svgPt(e);
+  curTrace.el.setAttribute("d",curTrace.el.getAttribute("d")+` L${p.x.toFixed(1)},${p.y.toFixed(1)}`)});
+["pointerup","pointercancel"].forEach(t=>stg.addEventListener(t,()=>curTrace=null));
+
+$("play").onclick=()=>{if(tracing)toggleTrace();animate()};
+$("prev").onclick=()=>{idx=(idx-1+ORDER.length)%ORDER.length;show(true)};
+$("next").onclick=()=>{idx=(idx+1)%ORDER.length;show(true)};
+$("say").onclick=say;
+$("clear").onclick=clearTrace;
+function toggleTrace(){tracing=!tracing;run++;$("trace").classList.toggle("on",tracing);$("clear").hidden=!tracing;stg.classList.toggle("tr",tracing);
+  if(pen)pen.style.display="none";ink.forEach(p=>p.style.strokeDashoffset=tracing?p._L:0);marks.forEach(g=>g.style.opacity=1);clearTrace()}
+$("trace").onclick=toggleTrace;
+$("speed").onclick=e=>{const b=e.target.closest("button");if(!b)return;speed=+b.dataset.v;
+  [...$("speed").children].forEach(x=>x.classList.toggle("on",x===b))};
+document.addEventListener("keydown",e=>{if(e.key==="ArrowRight")$("next").click();else if(e.key==="ArrowLeft")$("prev").click();
+  else if(e.key===" "&&e.target===document.body){e.preventDefault();$("play").click()}});
+if("speechSynthesis" in window)speechSynthesis.getVoices();
+buildTabs();buildGrid();show(true);
+</script>
+</body>
+</html>
