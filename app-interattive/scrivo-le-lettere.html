@@ -82,7 +82,7 @@ h2{font-size:1rem;color:var(--mut);margin:14px 0 2px}
 /* Coordinate: maiuscole tra y=20 (alto) e y=100 (riga di base).
    Corsivo minuscolo: ascendenti y=20, altezza x y=60, base y=100, discendenti y=140. */
 const PRINT={
-A:["M45,20 L10,100","M45,20 L80,100","M23,70 L67,70"],
+A:["M10,100 L45,20 L80,100","M23,70 L67,70"],
 B:["M15,20 L15,100","M15,20 L44,20 C67,20 67,58 44,58 L15,58","M15,58 L48,58 C74,58 74,100 48,100 L15,100"],
 C:["M72,34 C64,20 52,18 44,18 C22,18 10,40 10,60 C10,82 24,102 46,102 C56,102 66,96 73,86"],
 D:["M15,20 L15,100","M15,20 L36,20 C82,20 82,100 36,100 L15,100"],
@@ -92,7 +92,7 @@ G:["M72,34 C64,20 52,18 44,18 C22,18 10,40 10,60 C10,82 24,102 46,102 C60,102 74
 H:["M15,20 L15,100","M70,20 L70,100","M15,60 L70,60"],
 I:["M15,20 L15,100"],
 J:["M58,20 L58,78 C58,106 18,106 12,82"],
-K:["M15,20 L15,100","M68,20 L15,66","M33,51 L70,100"],
+K:["M15,20 L15,100","M15,64 L68,20","M33,49 L70,100"],
 L:["M15,20 L15,100 L64,100"],
 M:["M12,20 L12,100","M12,20 L45,74 L78,20 L78,100"],
 N:["M15,20 L15,100","M15,20 L70,100 L70,20"],
@@ -101,42 +101,42 @@ P:["M15,20 L15,100","M15,20 L44,20 C69,20 69,62 44,62 L15,62"],
 Q:["M45,20 C22,20 10,40 10,60 C10,82 24,100 45,100 C66,100 80,82 80,60 C80,38 66,20 45,20","M54,80 L80,106"],
 R:["M15,20 L15,100","M15,20 L44,20 C69,20 69,62 44,62 L15,62","M40,62 L70,100"],
 S:["M70,32 C62,18 46,18 40,18 C22,18 14,30 18,42 C22,54 40,56 48,59 C64,64 74,72 72,84 C70,98 54,102 42,102 C30,102 20,98 14,88"],
-T:["M10,20 L76,20","M43,20 L43,100"],
+T:["M43,20 L43,100","M10,20 L76,20"],
 U:["M15,20 L15,70 C15,106 70,106 70,70 L70,20"],
 V:["M10,20 L42,100 L74,20"],
 W:["M8,20 L27,100 L48,38 L69,100 L88,20"],
-X:["M12,20 L72,100","M72,20 L12,100"],
-Y:["M10,20 L42,60","M74,20 L42,60","M42,60 L42,100"],
+X:["M12,20 L72,100","M12,100 L72,20"],
+Y:[["M10,20 L42,60","M42,60 L74,20"],"M42,60 L42,100"],
 Z:["M12,20 L72,20 L12,100 L72,100"]
 };
 const LOOP="M0,100 C10,96 22,70 28,44 C32,26 26,14 20,22 C15,29 14,60 14,";
 const CURL={
-a:["M37,66 C31,57 11,61 7,80 C4,95 16,104 28,96 C34,92 38,80 40,62 L38,90 C37,98 42,102 48,99 C53,96 57,92 61,88"],
+a:[["M0,100 C3,98 6,96 10,93","M10,93 C15,101 30,102 36,93 C41,85 41,66 32,61 C24,57 12,61 9,73 C7,82 8,89 10,93"],"M40,60 L38,90 C37,98 42,102 48,99 C53,96 57,92 61,88"],
 b:[LOOP+"90 C14,100 22,103 30,98 C38,93 42,78 40,64 C38,60 34,62 36,66 C40,70 50,68 58,64"],
-c:["M33,71 C38,70 40,62 31,60 C19,58 8,72 9,84 C10,98 26,104 38,97 C43,94 48,91 52,88"],
-d:["M37,66 C31,57 11,61 7,80 C4,95 16,104 28,96 C34,92 38,80 42,20 L38,90 C37,98 42,102 48,99 C53,96 57,92 61,88"],
+c:["M-6,100 C-2,98 2,95 6,90","M33,71C38,70 40,62 31,60 C19,58 8,72 9,84 C10,98 26,104 38,97 C43,94 48,91 52,88"],
+d:[["M0,100 C3,98 6,96 10,93","M10,93 C15,101 30,102 36,93 C41,85 41,66 32,61 C24,57 12,61 9,73 C7,82 8,89 10,93"],"M42,20 L38,90 C37,98 42,102 48,99 C53,96 57,92 61,88"],
 e:["M0,100 C14,96 30,86 36,74 C40,64 30,56 22,62 C12,70 10,90 20,98 C28,104 42,98 52,88"],
 f:[LOOP+"100 L14,132 C14,146 2,144 4,130 C6,116 18,104 30,100 C38,98 46,94 54,88"],
-g:["M37,66 C31,57 11,61 7,80 C4,95 16,104 28,96 C34,92 38,80 40,62 L40,128 C40,146 20,146 21,131 C22,118 40,106 60,94"],
+g:[["M0,100 C3,98 6,96 10,93","M10,93 C15,101 30,102 36,93 C41,85 41,66 32,61 C24,57 12,61 9,73 C7,82 8,89 10,93"],"M40,60 L40,128 C40,146 20,146 21,131 C22,118 40,106 60,94"],
 h:[LOOP+"100 C16,80 24,62 34,62 C44,62 44,74 44,90 C44,100 50,102 56,98 C60,95 63,92 66,88"],
 i:["M0,100 C8,96 16,80 20,62 L20,92 C20,100 26,102 32,98 C36,95 39,92 42,88","M20,45 L21,47"],
 j:["M0,100 C8,96 16,80 20,62 L20,128 C20,146 2,146 3,131 C4,118 20,106 40,94","M20,45 L21,47"],
 k:[LOOP+"100 C16,80 28,62 38,64 C47,66 42,81 26,81 C38,82 40,96 46,100 C52,102 58,96 62,90"],
 l:[LOOP+"90 C14,100 20,102 26,99 C30,96 34,92 38,88"],
-m:["M0,100 C2,86 6,64 12,62 C16,60 16,70 16,100 C18,80 24,62 32,62 C40,62 40,76 40,100 C42,80 48,62 56,62 C64,62 64,76 64,90 C64,100 70,102 76,98 C80,95 83,92 86,88"],
-n:["M0,100 C2,86 6,64 12,62 C16,60 16,70 16,100 C18,80 24,62 32,62 C40,62 40,76 40,90 C40,100 46,102 52,98 C56,95 59,92 62,88"],
-o:["M26,60 C14,60 6,74 7,86 C8,98 22,103 31,95 C40,86 40,62 26,60 C30,67 44,68 56,64"],
+m:["M3,91 C5,80 7,65 12,62 C16,60 16,70 16,100 C18,80 24,62 32,62 C40,62 40,76 40,100 C42,80 48,62 56,62 C64,62 64,76 64,90 C64,100 70,102 76,98 C80,95 83,92 86,88"],
+n:["M3,91 C5,80 7,65 12,62 C16,60 16,70 16,100 C18,80 24,62 32,62 C40,62 40,76 40,90 C40,100 46,102 52,98 C56,95 59,92 62,88"],
+o:[["M1,100 C4,98 7,96 10,93","M10,93 C15,101 30,102 36,93 C41,85 41,66 32,61 C24,57 12,61 9,73 C7,82 8,89 10,93"],"M28,60 C32,65 41,66 47,63 C51,61 54,58 58,55"],
 p:["M0,100 C8,96 14,80 16,60 L16,140 L16,90 C18,72 28,62 36,62 C46,62 46,92 32,98 C26,101 20,99 19,95 C28,98 42,96 54,88"],
-q:["M37,66 C31,57 11,61 7,80 C4,95 16,104 28,96 C34,92 38,80 40,62 L40,136 C42,122 48,108 62,94"],
+q:[["M0,100 C3,98 6,96 10,93","M10,93 C15,101 30,102 36,93 C41,85 41,66 32,61 C24,57 12,61 9,73 C7,82 8,89 10,93"],"M40,60 L40,136 L40,118 C41,108 50,99 62,94"],
 r:["M0,100 C8,94 12,78 16,60 C20,64 26,66 32,62 C30,74 30,94 36,99 C42,102 50,96 56,90"],
 s:["M0,100 C10,96 20,80 24,60 C32,72 40,82 36,94 C32,102 18,102 12,96 C20,100 36,100 50,90"],
 t:["M0,100 C10,96 18,70 22,36 L22,90 C22,100 28,102 34,98 C38,95 41,92 44,88","M10,62 L36,62"],
 u:["M0,100 C6,96 10,80 12,62 L12,90 C12,100 20,102 26,98 C32,94 36,80 38,62 L38,90 C38,100 44,102 50,98 C54,95 57,92 60,88"],
-v:["M0,100 C6,96 10,80 14,62 C16,72 18,90 26,98 C32,102 40,90 42,70 C42,62 38,60 38,66 C40,70 50,68 58,64"],
+v:["M5,84 C6,76 8,66 11,62 C14,58 20,59 20,66 C20,76 20,90 26,98 C32,102 40,90 42,70 C42,62 38,60 38,66 C40,70 50,68 58,64"],
 w:["M0,100 C6,96 10,80 14,62 C14,80 14,98 24,98 C32,98 36,80 36,64 C36,80 38,98 48,98 C56,98 60,80 60,68 C60,62 56,60 56,66 C58,70 68,68 76,64"],
 x:["M0,100 C10,96 16,70 22,62 C28,60 32,80 34,90 C36,100 44,102 52,92","M42,62 L16,100"],
 y:["M0,100 C6,96 10,80 12,62 L12,90 C12,100 20,102 26,98 C32,94 36,80 38,62 L38,128 C38,146 18,146 19,131 C20,118 38,106 58,94"],
-z:["M0,100 C8,96 10,66 16,62 L42,62 L14,100 L42,100 C48,100 52,96 56,92"]
+z:["M3,90 C13,85 15,71 11,61 C10,60.3 9,60 8,60 C15,60 22,64 29,64 C34,64 38,62 41,61 L29,85 C27,91 22,100 17,100 C12,100 12,92 15,87 C18,82 24,83 26,89 C27,95 28,100 34,100 L42,100 C47,100 51,97 54,93"]
 };
 const CURU={
 A:["M4,100 C20,80 36,40 46,20 C46,50 48,80 52,100 C55,104 61,100 64,96","M22,64 C32,60 44,62 56,60"],
@@ -178,6 +178,8 @@ const NS="http://www.w3.org/2000/svg";
 const $=id=>document.getElementById(id);
 const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
 const tx=(m,p)=>m.cs?{x:p.x-SK*(p.y-100),y:p.y}:{x:p.x,y:p.y};
+/* un elemento-array = movimenti numerati separatamente ma fatti senza staccare la penna */
+const flat=S=>S.flatMap(s=>Array.isArray(s)?s.map((d,i)=>({d,c:i>0})):[{d:s,c:false}]);
 const SKEW="translate(0,100) skewX(-12) translate(0,-100)";
 
 let mode=MODES[0], idx=0, speed=55, run=0, tracing=false;
@@ -200,7 +202,7 @@ function rules(m,g,x0,x1){
 
 /* miniature */
 function thumb(m,k){
-  const s=m.data[k],b=bbox(m,s),pad=8;
+  const s=flat(m.data[k]).map(o=>o.d),b=bbox(m,s),pad=8;
   const svg=el("svg",{viewBox:`${b.x0-pad} ${m.ys[0]} ${b.x1-b.x0+2*pad} ${m.ys[1]-m.ys[0]}`,"aria-hidden":"true"});
   const g=el("g",{transform:m.cs?SKEW:""},svg);
   s.forEach(d=>el("path",{d,class:"lp",stroke:"currentColor","stroke-width":7},g));
@@ -223,23 +225,28 @@ function buildGrid(){
 /* scena grande */
 let ink=[],ghost=[],marks=[],pen,traceG,curTrace;
 function draw(){
-  const m=mode,k=key(),S=m.data[k],st=$("stage");
+  const m=mode,k=key(),F=flat(m.data[k]),S=F.map(o=>o.d),st=$("stage");
   const b=bbox(m,S),w=Math.max(b.x1-b.x0+60,110),cx=(b.x0+b.x1)/2,x0=cx-w/2;
   st.setAttribute("viewBox",`${x0} ${m.ys[0]} ${w} ${m.ys[1]-m.ys[0]}`);st.innerHTML="";
   rules(m,el("g",{},st),x0,x0+w);
   const gg=el("g",{transform:m.cs?SKEW:""},st);
   ghost=S.map(d=>el("path",{d,class:"lp",stroke:"var(--ghost)","stroke-width":11},gg));
-  ink=S.map(d=>{const p=el("path",{d,class:"lp",stroke:"var(--ink)","stroke-width":6.5},gg),L=p.getTotalLength();
+  ink=S.map((d,j)=>{const p=el("path",{d,class:"lp",stroke:"var(--ink)","stroke-width":6.5},gg),L=p.getTotalLength();p._c=F[j].c;
+    if(L<5)p.setAttribute("stroke-width",8.5);
     p.style.strokeDasharray=L+" "+(L+10);p.style.strokeDashoffset=L;p._L=L;return p});
   /* frecce e numeri */
   const mk=el("g",{},st);
   const placed=[];
   marks=ghost.map((p,i)=>{const L=p.getTotalLength(),g=el("g",{},mk);
-    if(L>20){const a=Math.min(L*.45,34),p1=tx(m,p.getPointAtLength(a)),p2=tx(m,p.getPointAtLength(a+3));
+    const s=tx(m,p.getPointAtLength(0)),off=S.length>1||L<=20?1:0;
+    /* se due numeri cadono nello stesso punto, il secondo scivola lungo il proprio tratto */
+    /* un movimento continuo ha il numero appena dentro il proprio segmento */
+    if(L<5){s.x+=13;s.y-=4} /* il puntino resta visibile: il numero gli sta accanto */
+    let sh=0;if(F[i].c&&L>14){sh=7;Object.assign(s,tx(m,p.getPointAtLength(sh)))}
+    while(placed.some(q=>Math.hypot(q.x-s.x,q.y-s.y)<13.5)&&sh<L){sh+=4;Object.assign(s,tx(m,p.getPointAtLength(sh)))}placed.push({x:s.x,y:s.y});
+    if(L>20){const a=sh?Math.min(L-4,sh+18):Math.min(L*.45,34),p1=tx(m,p.getPointAtLength(a)),p2=tx(m,p.getPointAtLength(a+3));
       const ang=Math.atan2(p2.y-p1.y,p2.x-p1.x)*180/Math.PI;
       el("path",{d:"M-5,-5 L3,0 L-5,5",fill:"none",stroke:"var(--num)","stroke-width":2.2,"stroke-linecap":"round","stroke-linejoin":"round",transform:`translate(${p1.x},${p1.y}) rotate(${ang})`},g)}
-    const s=tx(m,p.getPointAtLength(0)),off=S.length>1||L<=20?1:0;
-    while(placed.some(q=>Math.hypot(q.x-s.x,q.y-s.y)<12))s.x+=14;placed.push({x:s.x,y:s.y});
     el("circle",{cx:s.x,cy:s.y,r:off?6.5:4,fill:"var(--num)"},g);
     if(off){const t=el("text",{x:s.x,y:s.y+3.6,"text-anchor":"middle","font-size":10,"font-weight":700,fill:"#fff","font-family":"system-ui,sans-serif"},g);t.textContent=i+1}
     return g});
@@ -267,12 +274,15 @@ async function animate(){
     for(let i=0;i<ink.length;i++){
       const p=ink[i],L=p._L,st=tx(m,p.getPointAtLength(0));
       marks[i].style.opacity=1;
-      if(cur){const t0=performance.now(),d=380;let u=0;
-        while(u<1){u=Math.min(1,(performance.now()-t0)/d);putPen({x:cur.x+(st.x-cur.x)*u,y:cur.y+(st.y-cur.y)*u},true);await frame();if(id!==run)throw 0}}
-      putPen(st,false);await wait(250,id);
+      if(!p._c){
+        if(cur){const t0=performance.now(),d=380;let u=0;
+          while(u<1){u=Math.min(1,(performance.now()-t0)/d);putPen({x:cur.x+(st.x-cur.x)*u,y:cur.y+(st.y-cur.y)*u},true);await frame();if(id!==run)throw 0}}
+        putPen(st,false);await wait(250,id);
+      }
       const t0=performance.now();let s=0;
       while(s<L){s=Math.min(L,(performance.now()-t0)/1000*speed);p.style.strokeDashoffset=L-s;putPen(tx(m,p.getPointAtLength(s)),false);await frame();if(id!==run)throw 0}
-      cur=tx(m,p.getPointAtLength(L));await wait(350,id);
+      cur=tx(m,p.getPointAtLength(L));
+      if(!(ink[i+1]&&ink[i+1]._c))await wait(350,id); /* tratto continuo: la penna non si ferma */
     }
     putPen(cur,true);say();await wait(600,id);pen.style.display="none";
   }catch(e){}
