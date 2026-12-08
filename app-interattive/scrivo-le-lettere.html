@@ -23,7 +23,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 [hidden]{display:none!important}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 10px}
 .tab{display:flex;align-items:center;gap:8px;padding:6px 14px;border:2px solid var(--line);background:var(--card);border-radius:999px;font-size:1rem}
-.tab svg{height:34px;width:auto}
+.tab svg{height:34px;width:auto}.words{display:flex;flex-direction:column;align-items:flex-start;gap:2px}.tab svg.word{height:26px}
 .tab.on{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc) inset;font-weight:700}
 .dir{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;justify-content:center;font-size:.95rem;color:var(--mut);margin:2px 0 8px}
 .dir .ar{font-size:1.6rem;color:var(--acc);font-weight:700}
@@ -198,7 +198,7 @@ const NOMI={A:"a",B:"bi",C:"ci",D:"di",E:"e",F:"effe",G:"gi",H:"acca",I:"i",J:"i
 const MODES=[
  {id:"print",lab:"STAMPATELLO MAIUSCOLO",data:PRINT,cs:false,ys:[0,120]},
  {id:"printL",lab:"stampatello minuscolo",data:PRINTL,cs:false,low:true,ys:[4,152]},
- {id:"curU",lab:"CORSIVO MAIUSCOLO",data:CURU,cs:true,ys:[4,152]},
+ {id:"curU",lab:"CORSIVO MAIUSCOLO",word:true,data:CURU,cs:true,ys:[4,152]},
  {id:"curL",lab:"corsivo minuscolo",data:CURL,cs:true,low:true,ys:[4,152]}
 ];
 const SK=Math.tan(12*Math.PI/180);
@@ -236,11 +236,22 @@ function thumb(m,k){
   s.forEach((d,j)=>el("path",{d,class:"lp",stroke:"currentColor","stroke-width":F[j].t?3.5:7},g));
   return svg;
 }
+/* parola scritta con le lettere dell'app, accostate fino a toccarsi */
+function word(m,text){
+  const box=document.createElement("span");box.className="words";
+  text.split(" ").forEach(w=>{const svg=el("svg",{"aria-hidden":"true",class:"word"},box);let x=0;
+    w.split("").forEach(L=>{const F=flat(m.data[L]),s=F.map(o=>o.d),b=bbox(m,s),dx=x-b.x0;
+      const g=el("g",{transform:`translate(${dx},0)`},svg),gi=el("g",{transform:m.cs?SKEW:""},g);
+      s.forEach((d,j)=>el("path",{d,class:"lp",stroke:"currentColor","stroke-width":F[j].t?3:5.5},gi));
+      x=dx+b.x1+3});
+    svg.setAttribute("viewBox",`-6 12 ${x+12} 96`)});
+  return box;
+}
 function buildTabs(){
   const t=$("tabs");t.innerHTML="";
   MODES.forEach(m=>{const b=document.createElement("button");b.className="tab"+(m===mode?" on":"");
     const k=m.low?"a":"A";b.appendChild(thumb(m,k));
-    const s=document.createElement("span");s.textContent=m.lab;b.appendChild(s);
+    if(m.word){b.appendChild(word(m,m.lab));b.setAttribute("aria-label",m.lab.toLowerCase())}else{const s=document.createElement("span");s.textContent=m.lab;b.appendChild(s)}
     b.onclick=()=>{mode=m;buildTabs();buildGrid();show(true)};t.appendChild(b)});
 }
 function buildGrid(){
