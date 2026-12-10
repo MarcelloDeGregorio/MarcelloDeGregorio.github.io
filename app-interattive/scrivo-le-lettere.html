@@ -316,7 +316,7 @@ function draw(){
   /* frecce e numeri */
   const mk=el("g",{},st);
   const placed=[];
-  marks=ghost.map((p,i)=>{const L=p.getTotalLength(),g=el("g",{},mk);if(wIdx>=0&&F[i].c)return g;num++;
+  marks=ghost.map((p,i)=>{const L=p.getTotalLength(),g=el("g",{},mk);if(wIdx>=0&&F[i].c&&m===MODES[3])return g;num++;
     const s=tx(m,p.getPointAtLength(0)),off=S.length>1||L<=20||wIdx>=0?1:0;
     /* se due numeri cadono nello stesso punto, il secondo scivola lungo il proprio tratto */
     /* un movimento continuo ha il numero appena dentro il proprio segmento */
