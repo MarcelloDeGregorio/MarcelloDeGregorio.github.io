@@ -246,8 +246,10 @@ function ends(d){meas.innerHTML="";const p=el("path",{d},meas),L=p.getTotalLengt
   const n=(u,v)=>{const l=Math.hypot(v.x-u.x,v.y-u.y)||1;return{x:(v.x-u.x)/l,y:(v.y-u.y)/l}};return{s:{x:a.x,y:a.y},ts:n(a,a2),e:{x:b.x,y:b.y},te:n(b2,b)}}
 const PLAIN={cs:false};
 /* le parti di una lettera corsiva dentro una parola: tratti in ordine e tratti aggiunti alla fine (puntini, tagli) */
-function curParts(L,first){
+function curParts(L,first,next){
   let items=CURL[L].slice(),late=[];
+  /* r prima di m o n: la risalita finale si stacca un poco a sinistra, per non toccare la lettera dopo */
+  if(L==="r"&&next&&"mn".includes(next))items=[items[0].replace("C42,102 50,96 56,90","C40,102 46,97 51,91")];
   if("ijtxz".includes(L)){late=items.slice(1);items=items.slice(0,1)}
   if(!first){
     if(L==="c")items=["M24,63 C27,58 35,56 38,61 C40,66 34,69 31,66 C29,64 29,61 31,60 C19,58 8,72 9,84 C10,98 26,104 38,97 C43,94 48,91 52,88"];
@@ -261,7 +263,7 @@ function wordF(m,w){
   const join=m===MODES[3];
   w.split("").forEach((ch,i)=>{
     const L=m.low?ch:ch.toUpperCase();
-    let P=join?curParts(L,i===0):{F:flat(m.data[L]).map(o=>({...o})),late:[]};
+    let P=join?curParts(L,i===0,w[i+1]):{F:flat(m.data[L]).map(o=>({...o})),late:[]};
     const b=bbox(PLAIN,P.F.map(o=>o.d));
     let dx=i?right-b.x0+(join?3:m.cs?4:10):0;
     if(join&&prev){const s=ends(P.F[0].d).s;dx=Math.max(dx,prev.e.x+5-s.x)}
@@ -269,7 +271,7 @@ function wordF(m,w){
     if(join&&prev){const E=ends(P.F[0].d),k=Math.max(4,Math.hypot(E.s.x-prev.e.x,E.s.y-prev.e.y)*.4);
       const c1={x:prev.e.x+prev.te.x*k,y:prev.e.y+prev.te.y*k},c2={x:E.s.x-E.ts.x*k,y:E.s.y-E.ts.y*k},f=v=>+v.toFixed(2);
       P.F[0].d=`M${f(prev.e.x)},${f(prev.e.y)} C${f(c1.x)},${f(c1.y)} ${f(c2.x)},${f(c2.y)} `+P.F[0].d.replace(/^M\s*/,"");P.F[0].c=true}
-    out.push(...P.F);right=b.x1+dx;
+    out.push(...P.F);right=b.x1+dx+(join&&L==="r"&&w[i+1]&&"mn".includes(w[i+1])?5:0);
     if(join)prev=ends(P.F[P.F.length-1].d);
   });
   return [...out,...late];
