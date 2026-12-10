@@ -252,26 +252,29 @@ function curParts(L,first,next){
   if(L==="r"&&next&&"mn".includes(next))items=[items[0].replace("C42,102 50,96 56,90","C40,102 46,97 51,91")];
   if("ijtxz".includes(L)){late=items.slice(1);items=items.slice(0,1)}
   if(!first){
-    if(L==="c")items=["M24,67 C29,64 34,61 36,58 C37,56 35,55 33,56 C31,57 29,60 27,62 C17,65 8,72 9,84 C10,98 26,104 38,97 C43,94 48,91 52,88"];
+    if(L==="c")items=items.slice(1); /* come la c da sola: si stacca la matita, ricciolo in alto, poi la pancia tocca la lettera prima */
     else if(Array.isArray(items[0])){if(isLead(items[0][0]))items[0]=items[0].slice(1)}
     else if(isLead(items[0])){const t=trimLead(items[0]);if(t)items[0]=t}
   }
   return{F:flat(items).map(o=>({...o})),late:flat(late)};
 }
 function wordF(m,w){
-  const out=[],late=[];let prev=null,right=-1e9;
+  const out=[],late=[];let prev=null,right=-1e9,afterLate=false;
   const join=m===MODES[3];
   w.split("").forEach((ch,i)=>{
     const L=m.low?ch:ch.toUpperCase();
     let P=join?curParts(L,i===0,w[i+1]):{F:flat(m.data[L]).map(o=>({...o})),late:[]};
     const b=bbox(PLAIN,P.F.map(o=>o.d));
     let dx=i?right-b.x0+(join?3:m.cs?4:10):0;
-    if(join&&prev){const s=ends(P.F[0].d).s;dx=Math.max(dx,prev.e.x+5-s.x)}
-    P.F.forEach(o=>o.d=shiftD(o.d,dx));P.late.forEach(o=>late.push({d:shiftD(o.d,dx),c:false,t:o.t}));
-    if(join&&prev){const E=ends(P.F[0].d),k=Math.max(4,Math.hypot(E.s.x-prev.e.x,E.s.y-prev.e.y)*.4);
+    const brk=join&&prev&&L==="c";
+    if(join&&prev&&!brk){const s=ends(P.F[0].d).s;dx=Math.max(dx,prev.e.x+5-s.x)}
+    if(brk)dx=prev.e.x-10;
+    P.F.forEach(o=>o.d=shiftD(o.d,dx));const LT=P.late.map(o=>({d:shiftD(o.d,dx),c:false,t:o.t}));
+    if(join&&prev&&!brk){const E=ends(P.F[0].d),k=Math.max(4,Math.hypot(E.s.x-prev.e.x,E.s.y-prev.e.y)*.4);
       const c1={x:prev.e.x+prev.te.x*k,y:prev.e.y+prev.te.y*k},c2={x:E.s.x-E.ts.x*k,y:E.s.y-E.ts.y*k},f=v=>+v.toFixed(2);
-      P.F[0].d=`M${f(prev.e.x)},${f(prev.e.y)} C${f(c1.x)},${f(c1.y)} ${f(c2.x)},${f(c2.y)} `+P.F[0].d.replace(/^M\s*/,"");P.F[0].c=true}
-    out.push(...P.F);right=b.x1+dx+(join&&L==="r"&&w[i+1]&&"mn".includes(w[i+1])?5:0);
+      P.F[0].d=`M${f(prev.e.x)},${f(prev.e.y)} C${f(c1.x)},${f(c1.y)} ${f(c2.x)},${f(c2.y)} `+P.F[0].d.replace(/^M\s*/,"");P.F[0].c=!afterLate}
+    out.push(...P.F,...LT);afterLate=LT.length>0; /* puntino e stanghetta subito dopo la lettera */
+    right=b.x1+dx+(join&&L==="r"&&w[i+1]&&"mn".includes(w[i+1])?5:0);
     if(join)prev=ends(P.F[P.F.length-1].d);
   });
   return [...out,...late];
