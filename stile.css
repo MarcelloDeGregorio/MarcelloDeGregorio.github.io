@@ -510,7 +510,7 @@ p {
 
 .modulo-contatti {
     margin-top: 28px;
-    max-width: 640px;
+    max-width: 560px;
 }
 
 .campo {
@@ -549,9 +549,15 @@ p {
 }
 
 .modulo-contatti textarea {
-    min-height: 14rem;
+    min-height: 12rem;
     line-height: 1.6;
     resize: vertical;
+}
+
+.modulo-contatti #nome,
+.modulo-contatti #email,
+.modulo-contatti select {
+    max-width: 420px;
 }
 
 .campo-nascosto {
