@@ -5,473 +5,175 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Pubblicazioni · C. Marcello De Gregorio</title>
+    <meta name="description" content="Monografie, saggi e articoli di C. Marcello De Gregorio: cinefilosofia di Deleuze, Althusser, strutturalismo e post-strutturalismo, lessico del marxismo contemporaneo.">
+    <link rel="canonical" href="https://marcellodegregorio.github.io/pubblicazioni.html">
 
-    <style>
-        body {
-            font-family: Georgia, "Times New Roman", serif;
-            max-width: 896px;
-            margin: 0 auto;
-            padding: 50px 30px;
-            color: #222;
-            background: #f8f7f4;
-            line-height: 1.7;
-        }
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="it_IT">
+    <meta property="og:title" content="Pubblicazioni · C. Marcello De Gregorio">
+    <meta property="og:description" content="Monografie, saggi e articoli.">
+    <meta property="og:url" content="https://marcellodegregorio.github.io/pubblicazioni.html">
+    <meta property="og:image" content="https://marcellodegregorio.github.io/copertine/lessico-contemporaneo-del-marxismo.jpg">
 
-        header {
-            text-align: left;
-            padding-bottom: 25px;
-        }
-
-        h1 {
-            font-size: 40px;
-            font-weight: normal;
-            margin: 0 0 10px 0;
-        }
-
-        .introduzione {
-            font-size: 18px;
-            color: #666;
-            margin: 0;
-        }
-
-        /* MENU PRINCIPALE */
-
-        .menu-pagine {
-            text-align: center;
-            margin: 20px 0 45px 0;
-            font-family: Arial, Helvetica, sans-serif;
-            font-size: 14px;
-        }
-
-        .menu-pagine a {
-            color: #555;
-            text-decoration: none;
-            margin: 0 7px;
-        }
-
-        .menu-pagine a:hover {
-            color: #222;
-            text-decoration: underline;
-        }
-
-        .menu-pagine .pagina-attiva {
-            color: #222;
-            text-decoration: underline;
-            font-weight: bold;
-        }
-
-        /* SEZIONE MONOGRAFIE */
-
-        h2 {
-            font-size: 28px;
-            font-weight: normal;
-            border-bottom: 1px solid #bbb;
-            padding-bottom: 8px;
-            margin-top: 45px;
-            margin-bottom: 35px;
-        }
-
-        /* SINGOLA MONOGRAFIA */
-
-        .monografia {
-            display: flex;
-            gap: 30px;
-            background: #fff;
-            border: 1px solid #ddd;
-            padding: 25px;
-            margin-bottom: 65px;
-            border-radius: 4px;
-        }
-
-        /* COPERTINA */
-
-        .copertina {
-            width: 150px;
-            min-width: 150px;
-            height: 220px;
-            border: 1px solid #ddd;
-            background: #f3f2ef;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            color: #999;
-            font-family: Arial, Helvetica, sans-serif;
-            font-size: 12px;
-        }
-
-        .copertina img {
-            max-width: 100%;
-            max-height: 100%;
-            display: block;
-        }
-
-        .contenuto-monografia {
-            flex: 1;
-        }
-
-        .monografia h3 {
-            margin: 0 0 12px 0;
-            font-size: 22px;
-            font-weight: normal;
-            line-height: 1.4;
-        }
-
-        .sottotitolo {
-            font-style: italic;
-            font-size: 17px;
-            margin-bottom: 15px;
-            line-height: 1.6;
-        }
-
-        .dati-editoriali {
-            font-family: Arial, Helvetica, sans-serif;
-            font-size: 14px;
-            color: #666;
-        }
-
-        .disponibilita {
-            margin-top: 18px;
-            font-family: Arial, Helvetica, sans-serif;
-            font-size: 14px;
-        }
-
-        .disponibilita a {
-            color: #555;
-            text-decoration: underline;
-            text-decoration-thickness: 1px;
-            text-decoration-color: #c4c2bb;
-            text-underline-offset: 3px;
-        }
-
-        .disponibilita a:hover {
-            color: #222;
-            text-decoration-color: #888;
-        }
-
-        .torna-home {
-            margin-top: 15px;
-            text-align: left;
-            font-family: Arial, Helvetica, sans-serif;
-            font-size: 14px;
-        }
-
-        .torna-home a {
-            color: #666;
-            text-decoration: none;
-        }
-
-        .torna-home a:hover {
-            color: #222;
-            text-decoration: underline;
-        }
-
-        /* ARTICOLI E SAGGI BREVI */
-
-        .elenco-articoli {
-            margin: 30px 0 0 0;
-            padding-left: 22px;
-        }
-
-        .elenco-articoli li {
-            margin-bottom: 14px;
-            line-height: 1.6;
-        }
-
-        .elenco-articoli a {
-            color: #555;
-            text-decoration: underline;
-            text-decoration-thickness: 1px;
-            text-decoration-color: #c4c2bb;
-            text-underline-offset: 3px;
-        }
-
-        .elenco-articoli a:hover {
-            color: #222;
-            text-decoration-color: #888;
-        }
-
-        .profilo-orcid {
-            font-family: Arial, Helvetica, sans-serif;
-            font-size: 14px;
-            color: #666;
-            margin-top: 30px;
-        }
-
-        .profilo-orcid a {
-            color: #555;
-        }
-
-        .profilo-orcid a:hover {
-            color: #222;
-        }
-
-        h2 .nota-titolo {
-            font-size: 18px;
-            color: #666;
-            font-weight: normal;
-        }
-
-        /* FOOTER */
-
-        footer {
-            margin-top: 80px;
-            padding-top: 20px;
-            border-top: 1px solid #ccc;
-            text-align: center;
-            color: #777;
-            font-family: Arial, Helvetica, sans-serif;
-            font-size: 13px;
-        }
-
-        /* VISUALIZZAZIONE SU SCHERMI PICCOLI */
-
-        @media (max-width: 650px) {
-            body {
-                padding: 35px 20px;
-            }
-
-            h1 {
-                font-size: 34px;
-            }
-
-            .monografia {
-                display: block;
-                padding: 20px;
-                margin-bottom: 50px;
-            }
-
-            .copertina {
-                width: 150px;
-                margin: 0 auto 25px auto;
-            }
-
-            .elenco-articoli {
-                padding-left: 18px;
-            }
-
-            .elenco-articoli li {
-                margin-bottom: 12px;
-            }
-        }
-    </style>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="stile.css">
 </head>
 
 <body>
-    <header>
-        <h1>Pubblicazioni</h1>
+    <a class="salta" href="#contenuto">Vai al contenuto</a>
 
-        <p class="introduzione">
-            Libri, saggi, selezione di articoli.
-        </p>
+    <header class="testata">
+        <div class="contenitore">
+            <a class="marchio" href="index.html">C. Marcello De Gregorio</a>
+            <nav class="menu" aria-label="Navigazione principale">
+                <ul>
+                    <li><a href="index.html#biografia">Biografia e ricerca</a></li>
+                    <li><a href="pubblicazioni.html" aria-current="page">Pubblicazioni</a></li>
+                    <li><a href="risorse.html">Risorse</a></li>
+                    <li><a href="index.html#contatti">Contatti</a></li>
+                </ul>
+            </nav>
+        </div>
     </header>
 
-    <nav class="menu-pagine" aria-label="Navigazione principale">
-        <a href="index.html">Home</a>
-        <a href="index.html#biografia">Biografia e ricerca</a>
-        <a href="pubblicazioni.html" class="pagina-attiva">Pubblicazioni</a>
-        <a href="risorse.html">Risorse</a>
-        <a href="index.html#contatti">Contatti</a>
-    </nav>
-
-    <main>
-        <h2>Monografie</h2>
-
-        <!-- LIBRO 1 -->
-
-        <article class="monografia">
-            <div class="copertina">
-                <img
-                    src="copertine/dall-immagine-alla-vita.png"
-                    alt="Copertina di Dall'immagine alla vita, con titolo in evidenza su fondo scuro"
-                >
-            </div>
-
-            <div class="contenuto-monografia">
-                <h3>Dall’immagine alla vita</h3>
-
-                <div class="sottotitolo">
-                    Introduzione alla cinefilosofia di Gilles Deleuze
-                </div>
-
-                <div class="dati-editoriali">
-                    Aracne editrice, 2012, 288 pp.
-                </div>
-
-                <div class="disponibilita">
-                    Disponibile anche su
-                    <a href="https://amzn.eu/d/02FMQgOj" target="_blank" rel="noopener noreferrer">Amazon</a>,
-                    in formato cartaceo ed e-book.
-                </div>
-            </div>
-        </article>
-
-        <!-- LIBRO 2 -->
-
-        <article class="monografia">
-            <div class="copertina">
-                <img
-                    src="copertine/stato-e-mauvais-sujet.png"
-                    alt="Copertina di Stato e mauvais sujet tra riproduzione e linee di fuga"
-                >
-            </div>
-
-            <div class="contenuto-monografia">
-                <h3>Stato e mauvais sujet tra riproduzione e linee di fuga</h3>
-
-                <div class="sottotitolo">
-                    Ideologia e processi di soggettivazione in Althusser,
-                    Deleuze e Guattari. Vol. I: Interpellazioni e surdeterminazioni
-                </div>
-
-                <div class="dati-editoriali">
-                    Mimesis, 2020, 360 pp.
-                </div>
-
-                <div class="disponibilita">
-                    Disponibile anche su
-                    <a
-                        href="https://www.amazon.it/riproduzione-Ideologia-soggettivazione-Interpellazioni-surdeterminazioni/dp/8857570606"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                    >Amazon</a>,
-                    in formato cartaceo ed e-book.
-                </div>
-            </div>
-        </article>
-
-        <!-- LIBRO 3 -->
-
-        <article class="monografia">
-            <div class="copertina">
-                <img
-                    src="copertine/dal-segno-alla-macchina.png"
-                    alt="Copertina di Dal segno alla macchina"
-                >
-            </div>
-
-            <div class="contenuto-monografia">
-                <h3>Dal segno alla macchina</h3>
-
-                <div class="sottotitolo">
-                    Strutturalismo, post-strutturalismo e macchinismo
-                    spiegati per tutti e messi a confronto
-                </div>
-
-                <div class="dati-editoriali">
-                    PhiloBooks Edizioni, 2026, 154 pp.
-                </div>
-
-                <div class="disponibilita">
-                    Disponibile anche su
-                    <a href="https://amzn.eu/d/0d3JVhMD" target="_blank" rel="noopener noreferrer">Amazon</a>,
-                    in formato cartaceo ed e-book.
-                </div>
-            </div>
-        </article>
-
-        <!-- LIBRO 4 -->
-
-        <article class="monografia">
-            <div class="copertina">
-                <img
-                    src="copertine/lessico-contemporaneo-del-marxismo.png"
-                    alt="Copertina di Lessico contemporaneo del marxismo"
-                >
-            </div>
-
-            <div class="contenuto-monografia">
-                <h3>Lessico contemporaneo del marxismo</h3>
-
-                <div class="sottotitolo">
-                    Da Marx al capitalismo cognitivo.
-                    Un glossario per il XXI secolo
-                </div>
-
-                <div class="dati-editoriali">
-                    PhiloBooks Edizioni, II edizione, 2026, 178 pp.
-                </div>
-
-                <div class="disponibilita">
-                    Disponibile anche su
-                    <a href="https://amzn.eu/d/0e4Zjpvl" target="_blank" rel="noopener noreferrer">Amazon</a>,
-                    in formato cartaceo ed e-book.
-                </div>
-            </div>
-        </article>
-
-        <h2>
-            Articoli e saggi brevi
-            <span class="nota-titolo">(selezione, in ampliamento)</span>
-        </h2>
-
-        <ul class="elenco-articoli">
-            <li>
-                Né rifiuto né delega. L’intelligenza artificiale a scuola e il lavoro dello studente su di sé
-                — Working paper, 2026, con Maurizio Giudici.
-                (<a href="https://doi.org/10.5281/zenodo.23856851" target="_blank" rel="noopener noreferrer">consulta</a>)
-            </li>
-
-            <li>
-                Ancora nel cuore delle tenebre: <em>Apocalypse Now Final Cut</em> e la crisi della razionalità occidentale
-                — Preprint, 2025.
-                (<a href="https://doi.org/10.5281/zenodo.23279568" target="_blank" rel="noopener noreferrer">consulta</a>)
-            </li>
-
-            <li>
-                Chi si volta? Interpellazione, resto e colpa tra Althusser, Butler e la scuola lacaniana slovena
-                — Preprint, 2023.
-                (<a href="https://doi.org/10.5281/zenodo.23864315" target="_blank" rel="noopener noreferrer">consulta</a>)
-            </li>
-
-            <li>
-                Il divenire simbiotico: oltre il binarismo senza dissolvere l’identità
-                — Preprint, 2023.
-                (<a href="https://doi.org/10.5281/zenodo.23439232" target="_blank" rel="noopener noreferrer">consulta</a>)
-            </li>
-
-            <li>
-                Biopolitica del desiderio: soggettivazione e resistenza impossibile in <em>Fight Club</em>
-                — Preprint, 2021.
-                (<a href="https://doi.org/10.5281/zenodo.24235143" target="_blank" rel="noopener noreferrer">consulta</a>)
-            </li>
-
-            <li>
-                Introduzione. Tra assoggetto e soggetto, tra struttura e frattura
-                — Introduzione a <em>Stato e mauvais sujet tra riproduzione e linee di fuga</em>, vol. I (Mimesis, 2020), versione riveduta 2026.
-                (<a href="https://doi.org/10.5281/zenodo.24032667" target="_blank" rel="noopener noreferrer">consulta</a>)
-            </li>
-
-            <li>
-                Dal “delirio su razze” alla loro cura: appunti su pratica schizoanalitica e migranti
-                — chaosmosi.wordpress.com, 2019.
-                (<a href="https://doi.org/10.5281/zenodo.23297249" target="_blank" rel="noopener noreferrer">consulta</a>)
-            </li>
-
-            <li>
-                Mostrare il tempo e rapporto tra soggettività e memoria in <em>Blade Runner</em>
-                — Book chapter, 2012: §§ 4.3–4.4.1 di <em>Dall’immagine alla vita</em> (Aracne), versione riveduta.
-                (<a href="https://doi.org/10.5281/zenodo.24143203" target="_blank" rel="noopener noreferrer">consulta</a>)
-            </li>
-
-            <li>
-                Un piccolo grande ragazzino
-                — Articolo in rivista specialistica: «École. Idee per l’educazione», n. 23, aprile 2003, p. 24 (non digitalizzato).
-            </li>
-        </ul>
-
-        <p class="profilo-orcid">
-            Profilo ORCID:
-            <a href="https://orcid.org/0009-0006-1215-1537" target="_blank" rel="noopener noreferrer">orcid.org/0009-0006-1215-1537</a>
-        </p>
-
-        <div class="torna-home">
-            <a href="index.html">← Torna alla pagina principale</a>
+    <main id="contenuto" class="contenitore">
+        <div class="intestazione-pagina">
+            <h1>Pubblicazioni</h1>
+            <p class="introduzione">Libri, saggi, selezione di articoli.</p>
         </div>
+
+        <section aria-labelledby="titolo-monografie">
+            <h2 id="titolo-monografie">Monografie</h2>
+
+            <article class="monografia">
+                <div class="copertina">
+                    <img src="copertine/lessico-contemporaneo-del-marxismo.jpg" alt="Copertina di Lessico contemporaneo del marxismo" width="320" height="474" loading="lazy">
+                </div>
+                <div>
+                    <h3>Lessico contemporaneo del marxismo</h3>
+                    <p class="sottotitolo">Da Marx al capitalismo cognitivo. Un glossario per il XXI secolo</p>
+                    <p class="dati-editoriali">PhiloBooks Edizioni, II edizione, 2026, 178 pp.</p>
+                    <p class="disponibilita">
+                        Disponibile anche su
+                        <a href="https://amzn.eu/d/0e4Zjpvl" target="_blank" rel="noopener noreferrer">Amazon</a>,
+                        in formato cartaceo ed e-book.
+                    </p>
+                </div>
+            </article>
+
+            <article class="monografia">
+                <div class="copertina">
+                    <img src="copertine/dal-segno-alla-macchina.jpg" alt="Copertina di Dal segno alla macchina" width="320" height="479" loading="lazy">
+                </div>
+                <div>
+                    <h3>Dal segno alla macchina</h3>
+                    <p class="sottotitolo">Strutturalismo, post-strutturalismo e macchinismo spiegati per tutti e messi a confronto</p>
+                    <p class="dati-editoriali">PhiloBooks Edizioni, 2026, 154 pp.</p>
+                    <p class="disponibilita">
+                        Disponibile anche su
+                        <a href="https://amzn.eu/d/0d3JVhMD" target="_blank" rel="noopener noreferrer">Amazon</a>,
+                        in formato cartaceo ed e-book.
+                    </p>
+                </div>
+            </article>
+
+            <article class="monografia">
+                <div class="copertina">
+                    <img src="copertine/stato-e-mauvais-sujet.jpg" alt="Copertina di Stato e mauvais sujet tra riproduzione e linee di fuga" width="320" height="469" loading="lazy">
+                </div>
+                <div>
+                    <h3>Stato e mauvais sujet tra riproduzione e linee di fuga</h3>
+                    <p class="sottotitolo">Ideologia e processi di soggettivazione in Althusser, Deleuze e Guattari. Vol. I: Interpellazioni e surdeterminazioni</p>
+                    <p class="dati-editoriali">Mimesis, 2020, 360 pp.</p>
+                    <p class="disponibilita">
+                        Disponibile anche su
+                        <a href="https://www.amazon.it/riproduzione-Ideologia-soggettivazione-Interpellazioni-surdeterminazioni/dp/8857570606" target="_blank" rel="noopener noreferrer">Amazon</a>,
+                        in formato cartaceo ed e-book.
+                    </p>
+                </div>
+            </article>
+
+            <article class="monografia">
+                <div class="copertina">
+                    <img src="copertine/dall-immagine-alla-vita.jpg" alt="Copertina di Dall'immagine alla vita" width="320" height="476" loading="lazy">
+                </div>
+                <div>
+                    <h3>Dall’immagine alla vita</h3>
+                    <p class="sottotitolo">Introduzione alla cinefilosofia di Gilles Deleuze</p>
+                    <p class="dati-editoriali">Aracne editrice, 2012, 288 pp.</p>
+                    <p class="disponibilita">
+                        Disponibile anche su
+                        <a href="https://amzn.eu/d/02FMQgOj" target="_blank" rel="noopener noreferrer">Amazon</a>,
+                        in formato cartaceo ed e-book.
+                    </p>
+                </div>
+            </article>
+        </section>
+
+        <section aria-labelledby="titolo-articoli">
+            <h2 id="titolo-articoli">Articoli e saggi brevi <span class="nota-titolo">(selezione, in ampliamento)</span></h2>
+
+            <ul class="elenco-articoli">
+                <li>
+                    Né rifiuto né delega. L’intelligenza artificiale a scuola e il lavoro dello studente su di sé
+                    <span class="dettagli">— Working paper, 2026, con Maurizio Giudici.</span>
+                    (<a href="https://doi.org/10.5281/zenodo.23856851" target="_blank" rel="noopener noreferrer">consulta</a>)
+                </li>
+                <li>
+                    Ancora nel cuore delle tenebre: <em>Apocalypse Now Final Cut</em> e la crisi della razionalità occidentale
+                    <span class="dettagli">— Preprint, 2025.</span>
+                    (<a href="https://doi.org/10.5281/zenodo.23279568" target="_blank" rel="noopener noreferrer">consulta</a>)
+                </li>
+                <li>
+                    Chi si volta? Interpellazione, resto e colpa tra Althusser, Butler e la scuola lacaniana slovena
+                    <span class="dettagli">— Preprint, 2023.</span>
+                    (<a href="https://doi.org/10.5281/zenodo.23864315" target="_blank" rel="noopener noreferrer">consulta</a>)
+                </li>
+                <li>
+                    Il divenire simbiotico: oltre il binarismo senza dissolvere l’identità
+                    <span class="dettagli">— Preprint, 2023.</span>
+                    (<a href="https://doi.org/10.5281/zenodo.23439232" target="_blank" rel="noopener noreferrer">consulta</a>)
+                </li>
+                <li>
+                    Biopolitica del desiderio: soggettivazione e resistenza impossibile in <em>Fight Club</em>
+                    <span class="dettagli">— Preprint, 2021.</span>
+                    (<a href="https://doi.org/10.5281/zenodo.24235143" target="_blank" rel="noopener noreferrer">consulta</a>)
+                </li>
+                <li>
+                    Introduzione. Tra assoggetto e soggetto, tra struttura e frattura
+                    <span class="dettagli">— Introduzione a <em>Stato e mauvais sujet tra riproduzione e linee di fuga</em>, vol. I (Mimesis, 2020), versione riveduta 2026.</span>
+                    (<a href="https://doi.org/10.5281/zenodo.24032667" target="_blank" rel="noopener noreferrer">consulta</a>)
+                </li>
+                <li>
+                    Dal “delirio su razze” alla loro cura: appunti su pratica schizoanalitica e migranti
+                    <span class="dettagli">— chaosmosi.wordpress.com, 2019.</span>
+                    (<a href="https://doi.org/10.5281/zenodo.23297249" target="_blank" rel="noopener noreferrer">consulta</a>)
+                </li>
+                <li>
+                    Mostrare il tempo e rapporto tra soggettività e memoria in <em>Blade Runner</em>
+                    <span class="dettagli">— Book chapter, 2012: §§ 4.3–4.4.1 di <em>Dall’immagine alla vita</em> (Aracne), versione riveduta.</span>
+                    (<a href="https://doi.org/10.5281/zenodo.24143203" target="_blank" rel="noopener noreferrer">consulta</a>)
+                </li>
+                <li>
+                    Un piccolo grande ragazzino
+                    <span class="dettagli">— Articolo in rivista specialistica: «École. Idee per l’educazione», n. 23, aprile 2003, p. 24 (non digitalizzato).</span>
+                </li>
+            </ul>
+
+            <p class="profilo-orcid">
+                Profilo ORCID:
+                <a href="https://orcid.org/0009-0006-1215-1537" target="_blank" rel="noopener noreferrer">orcid.org/0009-0006-1215-1537</a>
+            </p>
+        </section>
     </main>
 
-    <footer>
-        © C. Marcello De Gregorio
+    <footer class="piede">
+        <div class="contenitore">
+            <p>© 2026 C. Marcello De Gregorio</p>
+            <p class="link-piede">
+                <a href="note-legali.html#privacy">Privacy</a><a href="note-legali.html">Note legali e licenze</a>
+            </p>
+        </div>
     </footer>
 </body>
 </html>
