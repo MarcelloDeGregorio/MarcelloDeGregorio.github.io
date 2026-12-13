@@ -560,8 +560,8 @@ p {
     max-width: 450px;
 }
 
-.campo-nascosto {
-    display: none;
+.modulo-contatti .campo-nascosto {
+    display: none !important;
 }
 
 .pulsante {
