@@ -1,0 +1,711 @@
+/* =========================================================
+   Foglio di stile comune — C. Marcello De Gregorio
+   ========================================================= */
+
+:root {
+    --carta: #f8f7f4;
+    --bianco: #ffffff;
+    --inchiostro: #1f1f1f;
+    --testo: #2b2b2b;
+    --tenue: #5c5c5c;
+    --linea: #d9d6cf;
+    --linea-forte: #b9b5ab;
+    --accento: #7a2e22;
+    --accento-scuro: #5a2018;
+    --serif: Georgia, "Times New Roman", serif;
+    --sans: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+    --larghezza: 920px;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+}
+
+body {
+    margin: 0;
+    font-family: var(--serif);
+    color: var(--testo);
+    background: var(--carta);
+    line-height: 1.7;
+    -webkit-text-size-adjust: 100%;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+a {
+    color: var(--accento);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+}
+
+a:hover {
+    color: var(--accento-scuro);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid var(--accento);
+    outline-offset: 2px;
+}
+
+.salta {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    background: var(--inchiostro);
+    color: #fff;
+    padding: 8px 14px;
+    z-index: 10;
+    font-family: var(--sans);
+}
+
+.salta:focus {
+    left: 8px;
+    top: 8px;
+}
+
+.contenitore {
+    max-width: var(--larghezza);
+    margin: 0 auto;
+    padding: 0 28px;
+}
+
+/* ---------- Intestazione e menu ---------- */
+
+.testata {
+    border-bottom: 1px solid var(--linea);
+    background: var(--carta);
+}
+
+.testata .contenitore {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px 24px;
+    padding-top: 18px;
+    padding-bottom: 18px;
+}
+
+.marchio {
+    font-family: var(--serif);
+    font-size: 20px;
+    color: var(--inchiostro);
+    text-decoration: none;
+    letter-spacing: 0.2px;
+}
+
+.marchio:hover {
+    color: var(--accento);
+}
+
+/* Sulla home il nome è già nel titolo grande: nella barra resta solo il menu */
+.home .marchio {
+    display: none;
+}
+
+.home .testata .contenitore {
+    justify-content: center;
+    align-items: center;
+}
+
+.menu ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 22px;
+}
+
+.menu a {
+    font-family: var(--sans);
+    font-size: 15px;
+    color: var(--tenue);
+    text-decoration: none;
+    padding: 4px 0;
+    border-bottom: 2px solid transparent;
+}
+
+.menu a:hover {
+    color: var(--inchiostro);
+    border-bottom-color: var(--linea-forte);
+}
+
+.menu a[aria-current="page"] {
+    color: var(--inchiostro);
+    border-bottom-color: var(--accento);
+}
+
+/* ---------- Testata della home ---------- */
+
+.copertina-home {
+    text-align: center;
+    padding: 64px 0 40px;
+}
+
+.copertina-home h1 {
+    font-size: 46px;
+    font-weight: normal;
+    line-height: 1.2;
+    margin: 0 0 14px;
+    color: var(--inchiostro);
+}
+
+.copertina-home .ambiti {
+    font-family: var(--sans);
+    font-size: 16px;
+    letter-spacing: 0.6px;
+    color: var(--tenue);
+    margin: 0;
+}
+
+.fascia-immagini {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin: 0 0 20px;
+}
+
+.fascia-immagini img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 2px;
+}
+
+/* ---------- Titoli di pagina ---------- */
+
+.intestazione-pagina {
+    padding: 52px 0 10px;
+}
+
+.intestazione-pagina h1 {
+    font-size: 40px;
+    font-weight: normal;
+    line-height: 1.25;
+    margin: 0 0 12px;
+    color: var(--inchiostro);
+}
+
+.intestazione-pagina .introduzione {
+    font-size: 18px;
+    color: var(--tenue);
+    max-width: 720px;
+    margin: 0;
+}
+
+.briciole {
+    font-family: var(--sans);
+    font-size: 14px;
+    color: var(--tenue);
+    margin: 0 0 14px;
+}
+
+.briciole a {
+    color: var(--tenue);
+}
+
+/* ---------- Testo ---------- */
+
+main {
+    padding-bottom: 20px;
+}
+
+section {
+    margin-top: 56px;
+    scroll-margin-top: 20px;
+}
+
+h2 {
+    font-size: 28px;
+    font-weight: normal;
+    line-height: 1.3;
+    color: var(--inchiostro);
+    border-bottom: 1px solid var(--linea-forte);
+    padding-bottom: 8px;
+    margin: 0 0 24px;
+}
+
+h3 {
+    font-weight: normal;
+    color: var(--inchiostro);
+}
+
+p {
+    font-size: 17px;
+}
+
+.prosa {
+    max-width: 760px;
+}
+
+.prosa h3 {
+    font-size: 20px;
+    font-style: italic;
+    color: var(--tenue);
+    margin: 36px 0 0;
+}
+
+.prosa p {
+    text-align: justify;
+    hyphens: auto;
+}
+
+.collegamento {
+    font-family: var(--sans);
+    font-size: 15px;
+}
+
+/* ---------- Pubblicazioni ---------- */
+
+.monografia {
+    display: flex;
+    gap: 30px;
+    background: var(--bianco);
+    border: 1px solid var(--linea);
+    padding: 26px;
+    margin-bottom: 28px;
+    border-radius: 4px;
+}
+
+.monografia .copertina {
+    flex: 0 0 150px;
+}
+
+.monografia .copertina img {
+    width: 150px;
+    border: 1px solid var(--linea);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.monografia h3 {
+    margin: 0 0 8px;
+    font-size: 23px;
+    line-height: 1.35;
+}
+
+.monografia .sottotitolo {
+    font-style: italic;
+    font-size: 17px;
+    line-height: 1.55;
+    margin: 0 0 14px;
+}
+
+.monografia .dati-editoriali {
+    font-family: var(--sans);
+    font-size: 14px;
+    color: var(--tenue);
+    margin: 0;
+}
+
+.monografia .disponibilita {
+    font-family: var(--sans);
+    font-size: 14px;
+    margin: 16px 0 0;
+}
+
+.elenco-articoli {
+    margin: 0;
+    padding-left: 22px;
+}
+
+.elenco-articoli li {
+    margin-bottom: 16px;
+    line-height: 1.6;
+    font-size: 17px;
+}
+
+.elenco-articoli .dettagli {
+    color: var(--tenue);
+}
+
+.nota-titolo {
+    font-size: 17px;
+    color: var(--tenue);
+}
+
+.profilo-orcid {
+    font-family: var(--sans);
+    font-size: 14px;
+    color: var(--tenue);
+    margin-top: 30px;
+}
+
+/* ---------- Schede di navigazione (Risorse, Didattica) ---------- */
+
+.percorsi {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+}
+
+.percorso {
+    display: block;
+    background: var(--bianco);
+    border: 1px solid var(--linea);
+    border-radius: 4px;
+    padding: 22px 24px;
+    text-decoration: none;
+    color: var(--testo);
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.percorso:hover {
+    color: var(--testo);
+    border-color: var(--linea-forte);
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+}
+
+.percorso h3 {
+    margin: 0 0 8px;
+    font-size: 22px;
+    color: var(--accento);
+}
+
+.percorso p {
+    margin: 0;
+    font-size: 16px;
+    color: var(--tenue);
+}
+
+/* ---------- Applicazioni interattive ---------- */
+
+.elenco-app {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 12px;
+}
+
+.elenco-app a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    height: 100%;
+    background: var(--bianco);
+    border: 1px solid var(--linea);
+    border-radius: 4px;
+    padding: 14px 18px;
+    color: var(--inchiostro);
+    text-decoration: none;
+    font-size: 17px;
+    line-height: 1.4;
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.elenco-app a::after {
+    content: "→";
+    font-family: var(--sans);
+    color: var(--accento);
+    flex: none;
+}
+
+.elenco-app a:hover {
+    border-color: var(--linea-forte);
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+}
+
+/* ---------- Schede PDF ---------- */
+
+.gruppo-schede {
+    font-size: 20px;
+    font-style: italic;
+    color: var(--tenue);
+    margin: 34px 0 14px;
+}
+
+.schede {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 18px;
+}
+
+.scheda {
+    display: flex;
+    flex-direction: column;
+    background: var(--bianco);
+    border: 1px solid var(--linea);
+    border-radius: 4px;
+    overflow: hidden;
+    text-decoration: none;
+    color: var(--inchiostro);
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.scheda:hover {
+    color: var(--inchiostro);
+    border-color: var(--linea-forte);
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
+
+.scheda img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    object-position: top;
+    border-bottom: 1px solid var(--linea);
+    background: #eee;
+}
+
+.scheda span {
+    padding: 12px 14px 14px;
+    font-size: 16px;
+    line-height: 1.4;
+}
+
+.scheda span::after {
+    content: " · PDF";
+    font-family: var(--sans);
+    font-size: 12px;
+    color: var(--tenue);
+}
+
+/* ---------- Modulo contatti ---------- */
+
+.modulo-contatti {
+    margin-top: 28px;
+    max-width: 640px;
+}
+
+.campo {
+    margin-bottom: 22px;
+}
+
+.modulo-contatti label {
+    display: block;
+    margin-bottom: 6px;
+    font-family: var(--sans);
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--inchiostro);
+}
+
+.modulo-contatti input,
+.modulo-contatti select,
+.modulo-contatti textarea {
+    display: block;
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #cfccc4;
+    border-radius: 6px;
+    background: var(--bianco);
+    font-family: var(--sans);
+    font-size: 16px;
+    color: var(--inchiostro);
+}
+
+.modulo-contatti input:focus,
+.modulo-contatti select:focus,
+.modulo-contatti textarea:focus {
+    border-color: var(--accento);
+    box-shadow: 0 0 0 3px rgba(122, 46, 34, 0.15);
+    outline: none;
+}
+
+.modulo-contatti textarea {
+    min-height: 14rem;
+    line-height: 1.6;
+    resize: vertical;
+}
+
+.campo-nascosto {
+    display: none;
+}
+
+.pulsante {
+    display: inline-block;
+    padding: 12px 28px;
+    border: none;
+    border-radius: 6px;
+    background: var(--inchiostro);
+    color: #fff;
+    font-family: var(--sans);
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.pulsante:hover,
+.pulsante:focus-visible {
+    background: var(--accento);
+    color: #fff;
+}
+
+.nota-modulo {
+    margin-top: 14px;
+    font-family: var(--sans);
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--tenue);
+}
+
+/* ---------- Pagina note legali ---------- */
+
+.legale h2 {
+    font-size: 24px;
+    margin-top: 44px;
+}
+
+.legale h3 {
+    font-size: 19px;
+    font-style: italic;
+    margin: 26px 0 6px;
+}
+
+.legale p,
+.legale li {
+    font-size: 16px;
+}
+
+.legale ul {
+    padding-left: 22px;
+}
+
+.aggiornamento {
+    font-family: var(--sans);
+    font-size: 14px;
+    color: var(--tenue);
+}
+
+/* ---------- Piè di pagina ---------- */
+
+.piede {
+    margin-top: 80px;
+    border-top: 1px solid var(--linea);
+    padding: 26px 0 40px;
+    font-family: var(--sans);
+    font-size: 14px;
+    color: var(--tenue);
+}
+
+.piede .contenitore {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px 24px;
+}
+
+.piede p {
+    margin: 0;
+    font-size: 14px;
+}
+
+.piede a {
+    color: var(--tenue);
+}
+
+.piede a:hover {
+    color: var(--inchiostro);
+}
+
+.piede .link-piede a + a {
+    margin-left: 18px;
+}
+
+/* ---------- Schermi piccoli ---------- */
+
+@media (max-width: 680px) {
+    .contenitore {
+        padding: 0 20px;
+    }
+
+    .testata .contenitore {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .menu ul {
+        gap: 2px 18px;
+    }
+
+    .copertina-home {
+        padding: 40px 0 28px;
+    }
+
+    .copertina-home h1 {
+        font-size: 34px;
+    }
+
+    .copertina-home .ambiti {
+        font-size: 14px;
+        line-height: 1.8;
+    }
+
+    .fascia-immagini {
+        gap: 4px;
+    }
+
+    .fascia-immagini img {
+        height: 110px;
+    }
+
+    .intestazione-pagina {
+        padding-top: 36px;
+    }
+
+    .intestazione-pagina h1 {
+        font-size: 32px;
+    }
+
+    h2 {
+        font-size: 25px;
+    }
+
+    .prosa p {
+        text-align: left;
+    }
+
+    .monografia {
+        flex-direction: column;
+        gap: 20px;
+        padding: 20px;
+    }
+
+    .monografia .copertina {
+        flex-basis: auto;
+    }
+
+    .schede {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .scheda img {
+        height: 170px;
+    }
+}
+
+@media print {
+    .testata,
+    .piede,
+    .fascia-immagini,
+    .modulo-contatti {
+        display: none;
+    }
+
+    body {
+        background: #fff;
+    }
+}

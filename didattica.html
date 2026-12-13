@@ -5,204 +5,72 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Didattica per adulti · C. Marcello De Gregorio</title>
+    <meta name="description" content="Applicazioni interattive e schede didattiche gratuite per l'istruzione degli adulti: alfabetizzazione, italiano L2 e scuola secondaria.">
+    <link rel="canonical" href="https://marcellodegregorio.github.io/didattica.html">
 
-    <style>
-        body {
-            font-family: Georgia, "Times New Roman", serif;
-            max-width: 896px;
-            margin: 0 auto;
-            padding: 50px 30px;
-            color: #222;
-            background: #f8f7f4;
-            line-height: 1.7;
-        }
-
-        header {
-            margin-bottom: 25px;
-        }
-
-        h1 {
-            font-size: 40px;
-            font-weight: normal;
-            margin: 0 0 15px 0;
-        }
-
-        .introduzione {
-            font-size: 18px;
-            color: #555;
-            max-width: 750px;
-        }
-
-        /* MENU PRINCIPALE */
-
-        .menu-pagine {
-            text-align: center;
-            margin: 20px 0 40px 0;
-            font-family: Arial, Helvetica, sans-serif;
-            font-size: 14px;
-        }
-
-        .menu-pagine a {
-            color: #555;
-            text-decoration: none;
-            margin: 0 7px;
-        }
-
-        .menu-pagine a:hover {
-            color: #222;
-            text-decoration: underline;
-        }
-
-        .menu-pagine .pagina-attiva {
-            color: #222;
-            text-decoration: underline;
-            font-weight: bold;
-        }
-
-        /* PERCORSI DIDATTICI */
-
-        .percorso {
-            margin-top: 40px;
-        }
-
-        .percorso h2 {
-            font-size: 28px;
-            font-weight: normal;
-            border-bottom: 1px solid #bbb;
-            padding-bottom: 8px;
-            margin: 0 0 15px 0;
-        }
-
-        .percorso h2 a {
-            color: #333;
-            text-decoration: underline;
-            text-decoration-thickness: 1px;
-            text-underline-offset: 5px;
-        }
-
-        .percorso h2 a:hover {
-            color: #666;
-        }
-
-        .percorso p {
-            font-size: 17px;
-            color: #555;
-            max-width: 750px;
-            margin: 0;
-        }
-
-        /* FOOTER */
-
-        footer {
-            margin-top: 70px;
-            padding-top: 20px;
-            border-top: 1px solid #ccc;
-            text-align: center;
-            color: #777;
-            font-family: Arial, Helvetica, sans-serif;
-            font-size: 13px;
-        }
-
-            .navigazione-footer {
-            margin-bottom: 18px;
-            font-size: 14px;
-            text-align: left;
-        }
-
-        .navigazione-footer a {
-            color: #666;
-            text-decoration: none;
-        }
-
-        .navigazione-footer a:hover {
-            color: #222;
-            text-decoration: underline;
-        }
-
-        .copyright {
-            margin: 0;
-        }
-
-        /* VISUALIZZAZIONE SU SCHERMI PICCOLI */
-
-        @media (max-width: 650px) {
-            body {
-                padding: 35px 20px;
-            }
-
-            h1 {
-                font-size: 34px;
-            }
-
-            .menu-pagine {
-                line-height: 2.5;
-                margin-bottom: 35px;
-            }
-
-            .percorso h2 {
-                font-size: 26px;
-            }
-        }
-    </style>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="stile.css">
 </head>
 
 <body>
+    <a class="salta" href="#contenuto">Vai al contenuto</a>
 
-    <header>
-        <h1>Didattica per adulti</h1>
-
-        <p class="introduzione">
-            Applicazioni interattive e schede didattiche per l’istruzione
-            degli adulti: materiali per l’alfabetizzazione e l’apprendimento
-            della lingua italiana; risorse per il percorso di scuola secondaria.
-        </p>
+    <header class="testata">
+        <div class="contenitore">
+            <a class="marchio" href="index.html">C. Marcello De Gregorio</a>
+            <nav class="menu" aria-label="Navigazione principale">
+                <ul>
+                    <li><a href="index.html#biografia">Biografia e ricerca</a></li>
+                    <li><a href="pubblicazioni.html">Pubblicazioni</a></li>
+                    <li><a href="risorse.html" aria-current="page">Risorse</a></li>
+                    <li><a href="index.html#contatti">Contatti</a></li>
+                </ul>
+            </nav>
+        </div>
     </header>
 
-    <nav class="menu-pagine" aria-label="Navigazione principale">
-        <a href="index.html">Home</a>
-        <a href="index.html#biografia">Biografia e ricerca</a>
-        <a href="pubblicazioni.html">Pubblicazioni</a>
-        <a href="risorse.html" class="pagina-attiva">Risorse</a>
-        <a href="index.html#contatti">Contatti</a>
-    </nav>
-
-    <main>
-
-        <section class="percorso" aria-labelledby="titolo-alfabetizzazione">
-            <h2 id="titolo-alfabetizzazione">
-                <a href="alfabetizzazione.html">Alfabetizzazione</a>
-            </h2>
-
-            <p>
-                Esercitazioni interattive e schede didattiche per imparare
-                a leggere e a scrivere, apprendere la lingua italiana
-                e sviluppare le competenze linguistiche nella vita quotidiana.
-                Materiali pensati in particolare per studenti adulti
-                di recente integrazione.
+    <main id="contenuto" class="contenitore">
+        <div class="intestazione-pagina">
+            <p class="briciole"><a href="risorse.html">Risorse</a> › Didattica per adulti</p>
+            <h1>Didattica per adulti</h1>
+            <p class="introduzione">
+                Applicazioni interattive e schede didattiche per l’istruzione
+                degli adulti: materiali per l’alfabetizzazione e l’apprendimento
+                della lingua italiana; risorse per il percorso di scuola secondaria.
             </p>
+        </div>
+
+        <section aria-label="Percorsi">
+            <div class="percorsi">
+                <a class="percorso" href="alfabetizzazione.html">
+                    <h3>Alfabetizzazione →</h3>
+                    <p>
+                        Esercitazioni interattive e schede didattiche per imparare
+                        a leggere e a scrivere, apprendere la lingua italiana
+                        e sviluppare le competenze linguistiche nella vita quotidiana.
+                        Materiali pensati in particolare per studenti adulti
+                        di recente integrazione.
+                    </p>
+                </a>
+                <a class="percorso" href="scuola-secondaria.html">
+                    <h3>Scuola secondaria →</h3>
+                    <p>
+                        Applicazioni interattive e schede didattiche per il percorso
+                        di scuola secondaria per adulti: italiano, matematica,
+                        scienze e tecnologia, storia, geografia e cittadinanza.
+                    </p>
+                </a>
+            </div>
         </section>
-
-        <section class="percorso" aria-labelledby="titolo-scuola-secondaria">
-            <h2 id="titolo-scuola-secondaria">
-                <a href="scuola-secondaria.html">Scuola secondaria</a>
-            </h2>
-
-            <p>
-                Applicazioni interattive e schede didattiche per il percorso
-                di scuola secondaria per adulti: italiano, matematica,
-                scienze e tecnologia, storia, geografia e cittadinanza.
-            </p>
-        </section>
-
     </main>
 
-    <footer>
-        <nav class="navigazione-footer" aria-label="Navigazione di fondo pagina">
-            <a href="index.html">← Torna alla pagina principale</a>
-        </nav>
-
-        <p class="copyright">© C. Marcello De Gregorio</p>
+    <footer class="piede">
+        <div class="contenitore">
+            <p>© 2026 C. Marcello De Gregorio · Materiali didattici con <a href="note-legali.html#licenza">licenza CC BY-NC-ND 4.0</a></p>
+            <p class="link-piede">
+                <a href="note-legali.html#privacy">Privacy</a><a href="note-legali.html">Note legali e licenze</a>
+            </p>
+        </div>
     </footer>
-
 </body>
 </html>

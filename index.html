@@ -4,302 +4,63 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>C. Marcello De Gregorio</title>
-    <meta name="description" content="Sito personale di C. Marcello De Gregorio. Filosofia politica, epistemologia, scienze umane e scritture.">
+    <title>C. Marcello De Gregorio · Filosofia politica, epistemologia, scienze umane</title>
+    <meta name="description" content="Sito personale di C. Marcello De Gregorio: biografia, piste di ricerca, pubblicazioni e materiali didattici. Filosofia politica, epistemologia, scienze umane e scritture.">
+    <link rel="canonical" href="https://marcellodegregorio.github.io/">
 
-    <style>
-        body {
-            font-family: Georgia, "Times New Roman", serif;
-            max-width: 896px;
-            margin: 0 auto;
-            padding: 60px 30px;
-            color: #222;
-            background: #f8f7f4;
-            line-height: 1.7;
-        }
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="it_IT">
+    <meta property="og:title" content="C. Marcello De Gregorio">
+    <meta property="og:description" content="Filosofia politica · Epistemologia · Scienze umane · Docenza · Scritture">
+    <meta property="og:url" content="https://marcellodegregorio.github.io/">
+    <meta property="og:image" content="https://marcellodegregorio.github.io/immagini/aula-scolastica.jpg">
 
-        header {
-            text-align: center;
-            padding-bottom: 45px;
-        }
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="stile.css">
 
-        h1 {
-            font-size: 44px;
-            font-weight: normal;
-            margin: 0 0 10px 0;
-        }
-
-        .sottotitolo {
-            font-family: Arial, Helvetica, sans-serif;
-            font-size: 18px;
-            color: #666;
-            letter-spacing: 0.5px;
-        }
-
-        nav {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 12px;
-            margin-top: 40px;
-        }
-
-        nav a {
-            font-family: Arial, Helvetica, sans-serif;
-            text-decoration: none;
-            color: #333;
-            border: 1px solid #999;
-            padding: 10px 18px;
-            border-radius: 4px;
-            background: #fff;
-        }
-
-        nav a:hover {
-            background: #eee;
-        }
-
-        section {
-            margin-top: 60px;
-            padding-top: 10px;
-            scroll-margin-top: 24px;
-        }
-
-        h2 {
-            font-size: 28px;
-            font-weight: normal;
-            border-bottom: 1px solid #bbb;
-            padding-bottom: 8px;
-        }
-
-        p {
-            font-size: 17px;
-        }
-
-        #biografia p {
-            text-align: justify;
-            hyphens: auto;
-        }
-
-        #biografia h3 {
-            font-size: 20px;
-            font-weight: normal;
-            font-style: italic;
-            color: #555;
-            margin: 38px 0 0 0;
-        }
-
-        .collegamento {
-            font-family: Arial, Helvetica, sans-serif;
-            font-size: 15px;
-        }
-
-        .collegamento a {
-            color: #333;
-            text-decoration: underline;
-            text-underline-offset: 3px;
-        }
-
-        footer {
-            margin-top: 80px;
-            padding-top: 20px;
-            border-top: 1px solid #ccc;
-            text-align: center;
-            color: #777;
-            font-family: Arial, Helvetica, sans-serif;
-            font-size: 13px;
-        }
-
-        .fascia-immagini {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 8px;
-            width: 100%;
-            margin: 0 0 36px;
-        }
-
-        .fascia-immagini img {
-            display: block;
-            width: 100%;
-            height: 190px;
-            object-fit: cover;
-        }
-
-        /* Modulo contatti */
-
-        #contatti .contact-form {
-            margin-top: 2rem;
-        }
-
-        #contatti .form-field {
-            margin-bottom: 1.5rem;
-        }
-
-        #contatti .contact-form label {
-            display: block;
-            width: 100%;
-            margin-bottom: 0.5rem;
-            font-weight: 600;
-        }
-
-        #contatti .contact-form input,
-        #contatti .contact-form textarea {
-            display: block;
-            width: 100%;
-            min-height: 3.2rem;
-            padding: 0.85rem 1rem;
-            border: 1px solid #d5d5d5;
-            border-radius: 8px;
-            background-color: #fff;
-            font-family: Arial, Helvetica, sans-serif;
-            font-size: 16px;
-            color: #222;
-            box-sizing: border-box;
-        }
-
-#contatti .contact-form #nome,
-#contatti .contact-form #email {
-    max-width: 420px;
-}
-
-#contatti .contact-form #oggetto {
-    max-width: 520px;
-}
-
-        #contatti .contact-form textarea {
-            min-height: 16rem;
-            line-height: 1.6;
-            resize: vertical;
-        }
-
-        #contatti .contact-form select {
-            display: block;
-            width: fit-content;
-            min-width: 22rem;
-            max-width: 100%;
-            min-height: 3.2rem;
-            padding: 0.85rem 1rem;
-            border: 1px solid #d5d5d5;
-            border-radius: 8px;
-            background-color: #fff;
-            font-family: Arial, Helvetica, sans-serif;
-            font-size: 16px;
-            color: #222;
-        box-sizing: border-box;
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "C. Marcello De Gregorio",
+        "url": "https://marcellodegregorio.github.io/",
+        "jobTitle": "Docente",
+        "knowsAbout": ["Filosofia politica", "Epistemologia", "Scienze umane", "Pedagogia critica"],
+        "sameAs": ["https://orcid.org/0009-0006-1215-1537"]
     }
-
-        #contatti .contact-form input:focus,
-        #contatti .contact-form select:focus,
-        #contatti .contact-form textarea:focus {
-            border-color: #4a90d9;
-            box-shadow: 0 0 0 3px rgba(74, 144, 217, 0.15);
-            outline: none;
-        }
-
-        #contatti .submit-button {
-            display: block;
-            min-width: 12rem;
-            padding: 0.9rem 1.75rem;
-            border: none;
-            border-radius: 8px;
-            background-color: #222;
-            color: #fff;
-            font-family: Arial, Helvetica, sans-serif;
-            font-size: 16px;
-            font-weight: 600;
-            cursor: pointer;
-        }
-
-        #contatti .submit-button:hover,
-        #contatti .submit-button:focus-visible {
-            background-color: #444;
-        }
-
-        #contatti .form-note {
-            margin-top: 1rem;
-            font-family: Arial, Helvetica, sans-serif;
-            font-size: 13px;
-            line-height: 1.5;
-            color: #777;
-        }
-
-        @media (max-width: 600px) {
-            body {
-                padding: 35px 20px;
-            }
-
-            h1 {
-                font-size: 34px;
-            }
-
-            .sottotitolo {
-                font-size: 15px;
-                line-height: 1.8;
-            }
-
-            nav {
-                gap: 8px;
-                margin-top: 30px;
-            }
-
-            nav a {
-                padding: 9px 12px;
-                font-size: 14px;
-            }
-
-            h2 {
-                font-size: 25px;
-            }
-
-            .fascia-immagini {
-                gap: 4px;
-                margin-bottom: 28px;
-            }
-
-            .fascia-immagini img {
-                height: 100px;
-            }
-
-            #biografia p {
-                text-align: left;
-                hyphens: auto;
-            }
-
-            #contatti .contact-form select {
-                min-width: 100%;
-            }
-
-            #contatti .contact-form textarea {
-                min-height: 13rem;
-            }
-        }
-    </style>
+    </script>
 </head>
 
-<body>
-    <header>
-        <h1>C. Marcello De Gregorio</h1>
+<body class="home">
+    <a class="salta" href="#contenuto">Vai al contenuto</a>
 
-        <div class="sottotitolo">
-            Filosofia politica · Epistemologia · Scienze umane · Docenza · Scritture
+    <header class="testata">
+        <div class="contenitore">
+            <a class="marchio" href="index.html" aria-current="page">C. Marcello De Gregorio</a>
+            <nav class="menu" aria-label="Navigazione principale">
+                <ul>
+                    <li><a href="#biografia">Biografia e ricerca</a></li>
+                    <li><a href="pubblicazioni.html">Pubblicazioni</a></li>
+                    <li><a href="risorse.html">Risorse</a></li>
+                    <li><a href="#contatti">Contatti</a></li>
+                </ul>
+            </nav>
         </div>
-
-        <nav aria-label="Navigazione principale">
-            <a href="index.html">Home</a>
-            <a href="#biografia">Biografia e ricerca</a>
-            <a href="pubblicazioni.html">Pubblicazioni</a>
-            <a href="risorse.html">Risorse</a>
-            <a href="#contatti">Contatti</a>
-        </nav>
     </header>
 
-    <div class="fascia-immagini" aria-label="Immagini dedicate alla ricerca, al cinema e all'educazione">
-        <img src="immagini/libro%20aperto%20con%20annotazioni.webp" alt="Libro aperto con annotazioni">
-        <img src="immagini/corridoio%20con%20giochi%20di%20ombre.jpg" alt="Corridoio con giochi di ombre">
-        <img src="immagini/aula%20scolastica%20antica.jpg" alt="Aula scolastica antica">
-    </div>
+    <main id="contenuto" class="contenitore">
+        <div class="copertina-home">
+            <h1>C. Marcello De Gregorio</h1>
+            <p class="ambiti">Filosofia politica · Epistemologia · Scienze umane · Docenza · Scritture</p>
+        </div>
 
-    <main>
-        <section id="biografia">
+        <div class="fascia-immagini">
+            <img src="immagini/libro-annotazioni.webp" alt="Libro aperto con annotazioni" width="600" height="400">
+            <img src="immagini/corridoio-ombre.jpg" alt="Corridoio con giochi di ombre" width="1224" height="420">
+            <img src="immagini/aula-scolastica.jpg" alt="Aula scolastica antica" width="630" height="420">
+        </div>
+
+        <section id="biografia" class="prosa">
             <h2>Biografia e piste di ricerca</h2>
 
             <h3>Formazione</h3>
@@ -409,53 +170,31 @@
 
         <section id="pubblicazioni">
             <h2>Pubblicazioni</h2>
-
-            <p>
-                Monografie, articoli e saggi.
-            </p>
-
-            <p class="collegamento">
-                <a href="pubblicazioni.html">Consulta le pubblicazioni →</a>
-            </p>
+            <p>Monografie, articoli e saggi.</p>
+            <p class="collegamento"><a href="pubblicazioni.html">Consulta le pubblicazioni →</a></p>
         </section>
 
         <section id="contatti">
             <h2>Contatti</h2>
 
-            <p>
+            <p class="prosa">
                 Per informazioni, proposte editoriali, richieste di collaborazione o comunicazioni,
                 compila il modulo qui sotto e seleziona il destinatario appropriato.
-                Ti risponderemo il prima possibile.
+                Riceverai una risposta il prima possibile.
             </p>
 
-            <form
-                class="contact-form"
-                action="https://formspree.io/f/xrpeanlw"
-                method="POST"
-            >
-                <div class="form-field">
+            <form class="modulo-contatti" action="https://formspree.io/f/xrpeanlw" method="POST">
+                <div class="campo">
                     <label for="nome">Nome e cognome</label>
-                    <input
-                        type="text"
-                        id="nome"
-                        name="nome"
-                        required
-                        autocomplete="name"
-                    >
+                    <input type="text" id="nome" name="nome" required autocomplete="name">
                 </div>
 
-                <div class="form-field">
+                <div class="campo">
                     <label for="email">La tua email</label>
-                    <input
-                        type="email"
-                        id="email"
-                        name="email"
-                        required
-                        autocomplete="email"
-                    >
+                    <input type="email" id="email" name="email" required autocomplete="email">
                 </div>
 
-                <div class="form-field">
+                <div class="campo">
                     <label for="destinatario">A chi vuoi scrivere?</label>
                     <select id="destinatario" name="destinatario" required>
                         <option value="" selected disabled>Seleziona il destinatario</option>
@@ -464,48 +203,36 @@
                     </select>
                 </div>
 
-                <div class="form-field">
+                <div class="campo">
                     <label for="oggetto">Oggetto</label>
-                    <input
-                        type="text"
-                        id="oggetto"
-                        name="oggetto"
-                        required
-                    >
+                    <input type="text" id="oggetto" name="oggetto" required>
                 </div>
 
-                <div class="form-field">
+                <div class="campo">
                     <label for="messaggio">Messaggio</label>
-                    <textarea
-                        id="messaggio"
-                        name="messaggio"
-                        rows="12"
-                        required
-                    ></textarea>
+                    <textarea id="messaggio" name="messaggio" rows="10" required></textarea>
                 </div>
 
                 <!-- Campo antispam: non eliminarlo e non renderlo visibile -->
-                <input
-                    type="text"
-                    name="_gotcha"
-                    tabindex="-1"
-                    autocomplete="off"
-                    style="display:none"
-                >
+                <input class="campo-nascosto" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
 
-                <button type="submit" class="submit-button">
-                    Invia messaggio
-                </button>
+                <button type="submit" class="pulsante">Invia messaggio</button>
 
-                <p class="form-note">
-                    I dati inseriti verranno utilizzati esclusivamente per rispondere alla tua richiesta.
+                <p class="nota-modulo">
+                    I dati inseriti sono usati solo per rispondere alla tua richiesta e vengono
+                    trasmessi tramite il servizio Formspree. Dettagli nell’<a href="note-legali.html#privacy">informativa sulla privacy</a>.
                 </p>
             </form>
         </section>
     </main>
 
-    <footer>
-        © C. Marcello De Gregorio
+    <footer class="piede">
+        <div class="contenitore">
+            <p>© 2026 C. Marcello De Gregorio</p>
+            <p class="link-piede">
+                <a href="note-legali.html#privacy">Privacy</a><a href="note-legali.html">Note legali e licenze</a>
+            </p>
+        </div>
     </footer>
 </body>
 </html>
