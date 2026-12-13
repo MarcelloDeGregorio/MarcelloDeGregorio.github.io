@@ -386,6 +386,37 @@ p {
     color: var(--tenue);
 }
 
+.gruppo-percorsi {
+    border-left: 3px solid var(--accento);
+    padding: 4px 0 4px 22px;
+    margin-top: 30px;
+}
+
+.titolo-gruppo {
+    font-size: 24px;
+    margin: 0 0 4px;
+}
+
+.titolo-gruppo a {
+    color: var(--inchiostro);
+    text-decoration: none;
+}
+
+.titolo-gruppo a::after {
+    content: " →";
+    color: var(--accento);
+}
+
+.titolo-gruppo a:hover {
+    color: var(--accento);
+}
+
+.nota-gruppo {
+    font-size: 16px;
+    color: var(--tenue);
+    margin: 0 0 18px;
+}
+
 /* ---------- Applicazioni interattive ---------- */
 
 .elenco-app {
