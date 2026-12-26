@@ -281,28 +281,12 @@ p {
     font-size: 15px;
 }
 
-/* Home: profili ORCID e Zenodo sulla riga del titolo della biografia */
-.titolo-profili {
+/* Home: profili ORCID e Zenodo sotto il titolo della biografia */
+.prosa .profili {
     display: flex;
     flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 4px 24px;
-    border-bottom: 1px solid var(--linea-forte);
-    padding-bottom: 8px;
-    margin-bottom: 24px;
-}
-
-.titolo-profili h2 {
-    border-bottom: 0;
-    padding-bottom: 0;
-    margin: 0;
-}
-
-.titolo-profili .profili {
-    display: flex;
-    gap: 20px;
-    margin: 0;
+    gap: 4px 22px;
+    margin: -12px 0 0;
     font-family: var(--sans);
     font-size: 16px;
 }
