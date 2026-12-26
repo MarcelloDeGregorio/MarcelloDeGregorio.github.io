@@ -154,6 +154,37 @@ textarea:focus-visible {
     border-bottom-color: var(--accento);
 }
 
+/* Home: profili ORCID e Zenodo nella barra, all'estremità destra */
+.menu .profili {
+    white-space: nowrap;
+}
+
+.menu .profili a + a {
+    margin-left: 14px;
+}
+
+.menu .profili a {
+    color: var(--accento);
+}
+
+.menu .profili a:hover {
+    color: var(--accento-scuro);
+    border-bottom-color: var(--accento);
+}
+
+@media (min-width: 760px) {
+    .home .testata .contenitore {
+        position: relative;
+    }
+
+    .menu .profili {
+        position: absolute;
+        right: 28px;
+        top: 50%;
+        transform: translateY(-50%);
+    }
+}
+
 /* ---------- Testata della home ---------- */
 
 .copertina-home {
@@ -279,16 +310,6 @@ p {
 .collegamento {
     font-family: var(--sans);
     font-size: 15px;
-}
-
-/* Home: profili ORCID e Zenodo sotto il titolo della biografia */
-.prosa .profili {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px 22px;
-    margin: -12px 0 0;
-    font-family: var(--sans);
-    font-size: 16px;
 }
 
 /* Home: immagine a capoverso, all'inizio di ogni parte della biografia */
