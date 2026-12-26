@@ -308,11 +308,11 @@ p {
 /* Home: immagine a capoverso, all'inizio di ogni parte della biografia */
 .capoverso {
     float: left;
-    width: 175px;
-    height: 119px;
+    width: 187px;
+    height: 127px;
     object-fit: cover;
     border-radius: 10px;
-    margin: 13px 22px 4px 0;
+    margin: 9px 23px 4px 0;
 }
 
 @media (max-width: 680px) {
