@@ -307,6 +307,25 @@ p {
     font-size: 16px;
 }
 
+/* Home: immagine a capoverso, all'inizio di ogni parte della biografia */
+.capoverso {
+    float: left;
+    width: 194px;
+    height: 132px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin: 7px 24px 4px 0;
+}
+
+@media (max-width: 680px) {
+    .capoverso {
+        width: 108px;
+        height: 104px;
+        border-radius: 8px;
+        margin-right: 16px;
+    }
+}
+
 /* ---------- Pubblicazioni ---------- */
 
 .monografia {
