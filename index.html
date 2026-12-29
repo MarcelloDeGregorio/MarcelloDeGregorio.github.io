@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>C. Marcello De Gregorio · Filosofia politica, epistemologia, scienze umane</title>
-    <meta name="description" content="Sito personale di C. Marcello De Gregorio: biografia, piste di ricerca, pubblicazioni e materiali didattici. Filosofia politica, epistemologia, scienze umane e scritture.">
+    <meta name="description" content="Sito personale di C. Marcello De Gregorio (Marcello De Gregorio): biografia, piste di ricerca, pubblicazioni e materiali didattici. Filosofia politica, epistemologia, scienze umane e scritture.">
     <link rel="canonical" href="https://marcellodegregorio.github.io/">
 
     <meta property="og:type" content="website">
@@ -21,12 +21,30 @@
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "C. Marcello De Gregorio",
-        "url": "https://marcellodegregorio.github.io/",
-        "jobTitle": "Docente",
-        "knowsAbout": ["Filosofia politica", "Epistemologia", "Scienze umane", "Pedagogia critica"],
-        "sameAs": ["https://orcid.org/0009-0006-1215-1537"]
+        "@graph": [
+            {
+                "@type": "WebSite",
+                "@id": "https://marcellodegregorio.github.io/#sito",
+                "url": "https://marcellodegregorio.github.io/",
+                "name": "C. Marcello De Gregorio",
+                "alternateName": ["Marcello De Gregorio", "Sito di Marcello De Gregorio"],
+                "inLanguage": "it",
+                "publisher": { "@id": "https://marcellodegregorio.github.io/#persona" }
+            },
+            {
+                "@type": "Person",
+                "@id": "https://marcellodegregorio.github.io/#persona",
+                "name": "C. Marcello De Gregorio",
+                "alternateName": ["Marcello De Gregorio"],
+                "givenName": "Marcello",
+                "familyName": "De Gregorio",
+                "url": "https://marcellodegregorio.github.io/",
+                "mainEntityOfPage": "https://marcellodegregorio.github.io/",
+                "jobTitle": "Docente",
+                "knowsAbout": ["Filosofia politica", "Epistemologia", "Scienze umane", "Pedagogia critica"],
+                "sameAs": ["https://orcid.org/0009-0006-1215-1537"]
+            }
+        ]
     }
     </script>
 </head>
